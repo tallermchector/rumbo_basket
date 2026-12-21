@@ -56,6 +56,7 @@ export interface EquipoPartidoRow {
   RO: number;
   RD: number;
   REB_Tot: number;
+  REB_Equipo?: number;
   AST: number;
   TOV: number;
   ROB: number;
@@ -69,6 +70,7 @@ export interface EquipoPartidoRow {
   PTS_Banco: number;
   Max_Ventaja: number;
   Max_Racha: number;
+  Min_Ganando?: number;
   Posesiones_Est: number;
   "eFG%": number;
   "TS%": number;
@@ -98,12 +100,16 @@ export interface BoxscoreJugadorRow {
   PTS: number;
   FGM: number;
   FGA: number;
+  "TC%"?: number;
   "2PM": number;
   "2PA": number;
+  "2P%"?: number;
   "3PM": number;
   "3PA": number;
+  "3P%"?: number;
   FTM: number;
   FTA: number;
+  "TL%"?: number;
   RO: number;
   RD: number;
   REB: number;
@@ -111,12 +117,100 @@ export interface BoxscoreJugadorRow {
   TOV: number;
   ROB: number;
   TAP: number;
+  TAP_Rec?: number;
   FP: number;
   FR: number;
+  PTS_Pintura?: number;
+  PTS_2da_Op?: number;
+  PTS_Contraataque?: number;
   PlusMinus: number;
   EFF: number;
   "eFG%": number;
   "TS%": number;
+}
+
+export interface PerfilJugadorFubbRow {
+  ID_Jugador_FUBB: string;
+  Competition_ID: string;
+  Nombre: string;
+  Equipo: string;
+  Camiseta: string;
+  Posicion: string;
+  Fecha_Nacimiento: string;
+  Nacionalidad: string;
+  Altura: string;
+  URL_Foto: string;
+  Foto_Local: string;
+  URL_Perfil: string;
+}
+
+export interface DistributionStats {
+  mean: number;
+  med: number;
+  min: number;
+  max: number;
+  p10: number;
+  p25: number;
+  p75: number;
+  p90: number;
+}
+
+export interface PrecomputedSimulationJson {
+  meta: {
+    partidoId: string;
+    fecha: string;
+    modo: "future" | "backtest";
+    partidosEntrenamiento: number;
+    simulaciones: number;
+    semilla: number;
+    localia: number;
+    local: string;
+    visitante: string;
+    ligaOrtgPre: number;
+  };
+  preGame: {
+    local: Record<string, number>;
+    visitante: Record<string, number>;
+  };
+  summary: {
+    localWins: number;
+    visitaWins: number;
+    localWinPct: number;
+    visitaWinPct: number;
+    otCount: number;
+    closeCount: number;
+    blowoutCount: number;
+    localPts: DistributionStats;
+    visitaPts: DistributionStats;
+    total: DistributionStats;
+    marginLocVis: DistributionStats;
+    pace: DistributionStats;
+    localQAvg: number[];
+    visitaQAvg: number[];
+  };
+  players: Record<
+    string,
+    {
+      pts: DistributionStats;
+      reb: DistributionStats;
+      ast: DistributionStats;
+      m3: DistributionStats;
+      tov: DistributionStats;
+      eff: DistributionStats;
+    }
+  >;
+  realEvaluation: {
+    realLocalPts: number;
+    realVisitaPts: number;
+    realMargin: number;
+    realTotal: number;
+    acertoGanador: boolean;
+    errorLocal: number;
+    errorVisita: number;
+    errorMargen: number;
+    errorTotal: number;
+  } | null;
+  games: Array<Record<string, number>>;
 }
 
 export interface QuintetoRow {

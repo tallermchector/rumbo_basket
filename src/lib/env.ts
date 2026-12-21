@@ -49,14 +49,16 @@ export function isSupabaseConfigured(): boolean {
 /**
  * Autodetecta el directorio CSV priorizando:
  *   1. CSV_DATA_DIR
- *   2. ./docs/referencia/datos/salida_fubb (13 CSVs completos)
- *   3. ./data/salida_fubb
- *   4. ./data
+ *   2. ./scripts/salida_fubb (salida fresca del pipeline)
+ *   3. ./docs/referencia/datos/salida_fubb (13 CSVs completos)
+ *   4. ./data/salida_fubb
+ *   5. ./data
  */
 export function resolveCsvDataDir(userDir?: string): string {
   const cwd = process.cwd();
   const candidates = [
     userDir || process.env.CSV_DATA_DIR,
+    path.join(cwd, "scripts", "salida_fubb"),
     path.join(cwd, "docs", "referencia", "datos", "salida_fubb"),
     path.join(cwd, "data", "salida_fubb"),
     path.join(cwd, "data"),
@@ -68,5 +70,5 @@ export function resolveCsvDataDir(userDir?: string): string {
       return abs;
     }
   }
-  return path.join(cwd, "docs", "referencia", "datos", "salida_fubb");
+  return path.join(cwd, "scripts", "salida_fubb");
 }

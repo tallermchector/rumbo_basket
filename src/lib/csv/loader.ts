@@ -7,6 +7,7 @@ import type {
   ConexionAsistenciaRow,
   EquipoPartidoRow,
   PartidoRow,
+  PerfilJugadorFubbRow,
   QuintetoRow,
   ShotChartZonaRow,
   TendenciaPbpEquipoRow,
@@ -51,6 +52,15 @@ const STRING_COLUMNS = new Set([
   "Arbitro_1",
   "Arbitro_2",
   "Arbitro_3",
+  "ID_Jugador_FUBB",
+  "Competition_ID",
+  "Nombre",
+  "Fecha_Nacimiento",
+  "Nacionalidad",
+  "Altura",
+  "URL_Foto",
+  "Foto_Local",
+  "URL_Perfil",
 ]);
 
 const csvCache = new Map<string, unknown[]>();
@@ -118,11 +128,13 @@ export function readCsvFile<T>(filename: string, dirOverride?: string): T[] {
 
 export interface CsvPbpRawRow {
   ID_Partido: number;
-  Fecha: string;
+  Fecha?: string;
   Periodo: number;
   Reloj: string;
-  PTS_Local: number;
-  PTS_Visita: number;
+  Score_Local?: number;
+  Score_Visita?: number;
+  PTS_Local?: number;
+  PTS_Visita?: number;
   Ventaja: number;
   Equipo: string;
   Jugador: string;
@@ -132,6 +144,22 @@ export interface CsvPbpRawRow {
   Exito: number;
   Qualifiers: string;
   ActionNumber: number;
+}
+
+export function resolveFixtureCsvPath(): string | null {
+  const cwd = process.cwd();
+  const activeDir = getActiveCsvDir();
+  const candidates = [
+    path.join(activeDir, "partidos_lub_26_27.csv"),
+    path.join(path.dirname(activeDir), "partidos_lub_26_27.csv"),
+    path.join(cwd, "scripts", "partidos_lub_26_27.csv"),
+    path.join(cwd, "data", "partidos_lub_26_27.csv"),
+    path.join(cwd, "docs", "referencia", "datos", "partidos_lub_26_27.csv"),
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
 }
 
 export function loadAllCsvDatasets(dirOverride?: string) {
@@ -149,6 +177,7 @@ export function loadAllCsvDatasets(dirOverride?: string) {
     zonasBenchmark: readCsvFile<ZonaLigaBenchmarkRow>("zonas_liga_benchmark.csv", dir),
     zonasEquipo: readCsvFile<ZonaEquipoRow>("zonas_por_equipo.csv", dir),
     zonasJugador: readCsvFile<ZonaJugadorRow>("zonas_por_jugador.csv", dir),
+    perfilesJugadores: readCsvFile<PerfilJugadorFubbRow>("perfiles_jugadores_fubb.csv", dir),
   };
 }
 
@@ -165,8 +194,8 @@ export function loadPbpEventsFromCsv(dirOverride?: string): Array<PbpEventInput 
       period,
       clock,
       clockSec,
-      scoreHome: safeNum(r.PTS_Local, 0),
-      scoreAway: safeNum(r.PTS_Visita, 0),
+      scoreHome: safeNum(r.Score_Local ?? r.PTS_Local, 0),
+      scoreAway: safeNum(r.Score_Visita ?? r.PTS_Visita, 0),
       lead,
       team: String(r.Equipo ?? ""),
       playerShort: String(r.Jugador ?? ""),

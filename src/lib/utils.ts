@@ -58,3 +58,21 @@ export function num(v: unknown, fallback = 0): number {
   const n = Number(v);
   return Number.isFinite(n) ? n : fallback;
 }
+
+/**
+ * Clave normalizada para cruzar nombres de jugadores entre CSVs
+ * (ej. boxscore_jugadores.csv vs perfiles_jugadores_fubb.csv),
+ * eliminando acentos, mayúsculas y espacios repetidos.
+ */
+export function normalizePersonKey(nombre: string, equipo?: string): string {
+  const norm = (s: string) =>
+    String(s ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/['’`]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const n = norm(nombre);
+  return equipo ? `${norm(equipo)}::${n}` : n;
+}
