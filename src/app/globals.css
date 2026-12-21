@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
 :root {
-  /* Superficies e inks (Editorial Pro - alto contraste) */
-  --bg-page: #f1f5f9;
+  /* Superficies e inks (Mesa Técnica Editorial - alto contraste) */
+  --bg-page: #f3f5f8;
   --bg-sheet: #ffffff;
   --bg-subtle: #f8fafc;
   --paper: #ffffff;
@@ -15,7 +21,7 @@
 
   /* Identidad táctica */
   --accent: #0f3578;
-  --accent-soft: #eff6ff;
+  --accent-soft: #ebf1fb;
   --rival: #b91c1c;
   --accent-2: #b91c1c;
   --rival-soft: #fef2f2;
@@ -101,6 +107,19 @@ h2 {
   transition: transform var(--duration-move) var(--ease-out);
 }
 
+/* Zonas interactivas en cancha FIBA */
+.court-zone {
+  transition:
+    fill 160ms var(--ease-out),
+    stroke 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .court-zone:hover {
+    filter: brightness(0.97);
+  }
+}
+
 /* Entrada sutil por ruta (compositor-friendly: opacity + translateY) */
 @keyframes page-enter {
   from {
@@ -115,6 +134,28 @@ h2 {
 
 .page-enter {
   animation: page-enter var(--duration-enter) var(--ease-out) both;
+}
+
+/* Escalonado de una sola vez para las bandas del tablero principal */
+@keyframes band-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 {
+  animation: band-enter var(--duration-enter) var(--ease-out) both;
+}
+.stagger-2 {
+  animation: band-enter var(--duration-enter) var(--ease-out) 45ms both;
+}
+.stagger-3 {
+  animation: band-enter var(--duration-enter) var(--ease-out) 90ms both;
 }
 
 /* Transiciones nativas React View Transitions */
@@ -144,13 +185,10 @@ h2 {
   animation: none;
 }
 
-::view-transition-old(.vt-fade-out) {
-  animation: var(--duration-exit) var(--ease-out) both vt-fade reverse;
-}
-
-::view-transition-new(.vt-fade-in) {
-  animation: var(--duration-enter) var(--ease-out) var(--duration-exit) both vt-fade;
-}
+/* Nota: Next.js 15.1.6 (Turbopack/LightningCSS) aún no soporta selectores de clase
+ * de View Transitions Level 2 (ej. ::view-transition-old(.vt-fade-out)).
+ * Mientras tanto las transiciones de ruta usan `.page-enter` en PageTransition.tsx.
+ */
 
 /* Respeto estricto a prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
@@ -159,12 +197,17 @@ h2 {
   }
   .btn-press,
   .hover-card,
-  .bar-scale {
+  .bar-scale,
+  .court-zone {
     transition-duration: 0.01ms !important;
   }
-  .page-enter {
+  .page-enter,
+  .stagger-1,
+  .stagger-2,
+  .stagger-3 {
     animation-name: vt-fade;
     animation-duration: 120ms;
+    animation-delay: 0ms;
   }
   .btn-press:active {
     transform: none;
