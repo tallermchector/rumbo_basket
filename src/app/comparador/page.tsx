@@ -1,5 +1,6 @@
 import { getPartidos, getTeamSummaries, getZonasPorEquipo } from "@/lib/data";
 import { getMatchupZoneEdges } from "@/lib/data/advanced";
+import { getScheduleGames } from "@/lib/analytics/simulator";
 import { MatchupComparator } from "@/components/MatchupComparator";
 import { FourFactorsDuel } from "@/components/scouting/FourFactorsDuel";
 import Link from "next/link";
@@ -25,6 +26,22 @@ export default async function ComparatorPage({
   const edges = teamA && teamB ? getMatchupZoneEdges(teamA.equipo, teamB.equipo) : null;
   const expectedPace = teamA && teamB ? 0.5 * (teamA.pace + teamB.pace) : 0;
 
+  // Buscar cruce directo en el fixture (priorizando partido programado sobre finalizado)
+  const schedule = getScheduleGames();
+  const matchingGames =
+    teamA && teamB
+      ? schedule.filter(
+          (g) =>
+            (g.local === teamA.equipo && g.visitante === teamB.equipo) ||
+            (g.local === teamB.equipo && g.visitante === teamA.equipo)
+        )
+      : [];
+  const targetSimGame =
+    matchingGames.find((g) => g.estado.toLowerCase() !== "finalizado") ??
+    matchingGames[matchingGames.length - 1] ??
+    null;
+  const simHref = targetSimGame ? `/simulador/${targetSimGame.id}` : "/simulador";
+
   return (
     <div className="space-y-6">
       <section className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-4">
@@ -38,7 +55,13 @@ export default async function ComparatorPage({
           </p>
         </div>
         {teamA && teamB && (
-          <div className="no-print flex gap-2">
+          <div className="no-print flex flex-wrap gap-2">
+            <Link
+              href={simHref}
+              className="btn-press rounded-lg bg-[#0F3578] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B285C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] focus-visible:ring-offset-1"
+            >
+              {targetSimGame ? `Simular este cruce (#${targetSimGame.id})` : "Simular este cruce"}
+            </Link>
             <Link
               href={`/equipos/${teamA.slug}`}
               className="btn-press rounded-lg border border-[#0F3578]/25 bg-[#EFF6FF] px-3 py-1.5 text-xs font-semibold text-[#0F3578] hover:bg-[#DBEAFE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"

@@ -85,23 +85,32 @@ export function DashboardCourtBenchmark({ zonas }: { zonas: ZonaLigaBenchmarkRow
       </div>
 
       <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        {/* Media cancha FIBA interactiva */}
+        {/* Media cancha FIBA interactiva sobre parquet real */}
         <svg
-          viewBox="0 0 300 245"
-          className="mx-auto w-full max-w-[300px] select-none"
+          viewBox="0 0 300 250"
+          className="mx-auto w-full max-w-[300px] select-none rounded-lg"
           role="group"
           aria-label="Cancha FIBA interactiva con benchmark de tiro de la LUB"
         >
+          <image
+            href="/images/fiba-half-court.jpg"
+            x="0"
+            y="0"
+            width="300"
+            height="300"
+            preserveAspectRatio="xMidYMid slice"
+          />
+
           {/* Triple Frontal / 45° */}
           <rect
-            x="1"
-            y="1"
-            width="298"
-            height="243"
-            rx="4"
+            x="10.5"
+            y="12"
+            width="279"
+            height="236"
             fill={styles.top3.bg}
+            fillOpacity={selectedZone === top3.Zona ? 0.68 : 0.3}
             stroke={styles.top3.stroke}
-            strokeWidth="1.5"
+            strokeWidth="1.1"
             className="court-zone cursor-pointer"
             role="button"
             tabIndex={0}
@@ -119,13 +128,14 @@ export function DashboardCourtBenchmark({ zonas }: { zonas: ZonaLigaBenchmarkRow
 
           {/* Triple Esquina */}
           <rect
-            x="1"
-            y="1"
-            width="26"
-            height="62"
+            x="10.5"
+            y="12"
+            width="20"
+            height="66"
             fill={styles.corner.bg}
+            fillOpacity={selectedZone === corner.Zona ? 0.72 : 0.36}
             stroke={styles.corner.stroke}
-            strokeWidth="1.2"
+            strokeWidth="1"
             className="court-zone cursor-pointer"
             role="button"
             tabIndex={0}
@@ -141,13 +151,14 @@ export function DashboardCourtBenchmark({ zonas }: { zonas: ZonaLigaBenchmarkRow
             }}
           />
           <rect
-            x="273"
-            y="1"
-            width="26"
-            height="62"
+            x="269.5"
+            y="12"
+            width="20"
+            height="66"
             fill={styles.corner.bg}
+            fillOpacity={selectedZone === corner.Zona ? 0.72 : 0.36}
             stroke={styles.corner.stroke}
-            strokeWidth="1.2"
+            strokeWidth="1"
             className="court-zone cursor-pointer"
             aria-hidden="true"
             onClick={() => setSelectedZone(corner.Zona)}
@@ -156,10 +167,11 @@ export function DashboardCourtBenchmark({ zonas }: { zonas: ZonaLigaBenchmarkRow
 
           {/* Media Distancia */}
           <path
-            d="M 27 1 L 27 62 A 132 132 0 0 0 273 62 L 273 1 Z"
+            d="M 30.5 12 L 30.5 78 A 120 112 0 0 0 269.5 78 L 269.5 12 Z"
             fill={styles.mid.bg}
+            fillOpacity={selectedZone === mid.Zona ? 0.7 : 0.32}
             stroke={styles.mid.stroke}
-            strokeWidth="1.4"
+            strokeWidth="1.1"
             className="court-zone cursor-pointer"
             role="button"
             tabIndex={0}
@@ -177,13 +189,14 @@ export function DashboardCourtBenchmark({ zonas }: { zonas: ZonaLigaBenchmarkRow
 
           {/* Pintura No Restringida */}
           <rect
-            x="101"
-            y="1"
-            width="98"
+            x="104.5"
+            y="12"
+            width="91"
             height="112"
             fill={styles.paint.bg}
+            fillOpacity={selectedZone === paint.Zona ? 0.74 : 0.38}
             stroke={styles.paint.stroke}
-            strokeWidth="1.4"
+            strokeWidth="1.1"
             className="court-zone cursor-pointer"
             role="button"
             tabIndex={0}
@@ -202,11 +215,12 @@ export function DashboardCourtBenchmark({ zonas }: { zonas: ZonaLigaBenchmarkRow
           {/* Aro / Zona Restringida */}
           <circle
             cx="150"
-            cy="32"
-            r="28"
+            cy="43"
+            r="26"
             fill={styles.aro.bg}
+            fillOpacity={selectedZone === aro.Zona ? 0.8 : 0.44}
             stroke={styles.aro.stroke}
-            strokeWidth="1.4"
+            strokeWidth="1.1"
             className="court-zone cursor-pointer"
             role="button"
             tabIndex={0}
@@ -222,38 +236,43 @@ export function DashboardCourtBenchmark({ zonas }: { zonas: ZonaLigaBenchmarkRow
             }}
           />
 
-          {/* Tablero y aro */}
-          <line x1="132" y1="21" x2="168" y2="21" stroke={selectedZone === aro.Zona ? "#FFFFFF" : "#0F172A"} strokeWidth="2.2" className="pointer-events-none" />
-          <circle cx="150" cy="28" r="4.5" fill="none" stroke={selectedZone === aro.Zona ? "#FDE047" : "#B91C1C"} strokeWidth="1.8" className="pointer-events-none" />
-
           {/* Etiquetas sobre cancha */}
           <g textAnchor="middle" className="pointer-events-none font-mono">
-            <text x="150" y="45" fontSize="10.5" fontWeight="700" fill={styles.aro.text}>
+            <text x="150" y="55" fontSize="10.5" fontWeight="800" fill={styles.aro.text}>
               {aro["FG_Liga%"].toFixed(0)}%
             </text>
-            <text x="150" y="88" fontSize="11" fontWeight="700" fill={styles.paint.text}>
+            <text x="150" y="96" fontSize="11" fontWeight="800" fill={styles.paint.text}>
               {paint["FG_Liga%"].toFixed(1)}%
             </text>
-            <text x="150" y="100" fontSize="7.5" fill={styles.paint.text} opacity="0.85">
+            <text x="150" y="107" fontSize="7.4" fontWeight="600" fill={styles.paint.text} opacity="0.9">
               {paint.PPS_Liga.toFixed(2)} pps
             </text>
-            <text x="64" y="100" fontSize="10" fontWeight="700" fill={styles.mid.text}>
+            <text x="68" y="106" fontSize="10" fontWeight="800" fill={styles.mid.text}>
               {mid["FG_Liga%"].toFixed(1)}%
             </text>
-            <text x="64" y="111" fontSize="7" fill={styles.mid.text} opacity="0.85">
+            <text x="68" y="117" fontSize="7" fontWeight="600" fill={styles.mid.text} opacity="0.9">
               {mid["Frec_Liga%"].toFixed(0)}% vol
             </text>
-            <text x="14" y="37" fontSize="7.5" fontWeight="700" fill={styles.corner.text}>
+            <text x="20.5" y="45" fontSize="7.5" fontWeight="800" fill={styles.corner.text}>
               {corner["FG_Liga%"].toFixed(0)}%
             </text>
-            <text x="286" y="37" fontSize="7.5" fontWeight="700" fill={styles.corner.text}>
+            <text x="279.5" y="45" fontSize="7.5" fontWeight="800" fill={styles.corner.text}>
               {corner["FG_Liga%"].toFixed(0)}%
             </text>
-            <text x="150" y="210" fontSize="13" fontWeight="700" fill={styles.top3.text}>
+            <rect
+              x="76"
+              y="194"
+              width="148"
+              height="38"
+              rx="6"
+              fill={selectedZone === top3.Zona ? "#0F3578" : "#FFFFFF"}
+              fillOpacity={selectedZone === top3.Zona ? 0.85 : 0.82}
+            />
+            <text x="150" y="211" fontSize="13" fontWeight="800" fill={styles.top3.text}>
               {top3["FG_Liga%"].toFixed(1)}%
             </text>
-            <text x="150" y="224" fontSize="8.5" fill={styles.top3.text} opacity="0.9">
-              {top3.PPS_Liga.toFixed(2)} PPS · {top3["Frec_Liga%"].toFixed(1)}% del volumen
+            <text x="150" y="224" fontSize="8" fontWeight="600" fill={styles.top3.text} opacity="0.92">
+              {top3.PPS_Liga.toFixed(2)} PPS · {top3["Frec_Liga%"].toFixed(1)}% vol.
             </text>
           </g>
         </svg>

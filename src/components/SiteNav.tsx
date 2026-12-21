@@ -16,6 +16,11 @@ const NAV_ITEMS = [
     label: "Comparador",
     match: (p: string) => p.startsWith("/comparador"),
   },
+  {
+    href: "/simulador",
+    label: "Simulador",
+    match: (p: string) => p.startsWith("/simulador"),
+  },
 ];
 
 export function SiteNav() {

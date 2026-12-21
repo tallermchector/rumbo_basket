@@ -31,25 +31,13 @@ export function ShotChartFiba({ shots }: { shots: ShotChartZonaRow[] }) {
   const made = filtered.filter((s) => s.Anotado === 1).length;
   const pct = filtered.length > 0 ? ((made / filtered.length) * 100).toFixed(1) : "0.0";
 
-  // FIBA half court geometry (15m x 14m)
-  const cw = 490;
-  const ch = 456;
-  const cx0 = 115;
-  const cy0 = 18;
-  const mx = (ym: number) => cx0 + (ym / 15) * cw;
-  const my = (xm: number) => cy0 + ch - (xm / 14) * ch;
-  const bx = mx(7.5);
-  const by = my(1.575);
-  const r3x = (6.75 / 15) * cw;
-  const r3y = (6.75 / 14) * ch;
-  const arcY = my(2.99);
-  const cl = mx(0.9);
-  const cr = mx(14.1);
-  const px1 = mx(5.05);
-  const px2 = mx(9.95);
-  const pyt = my(5.8);
-  const rftx = (1.8 / 15) * cw;
-  const rfty = (1.8 / 14) * ch;
+  // FIBA half court geometry aligned to public/images/fiba-half-court.jpg (hoop at top)
+  const vw = 600;
+  const vh = 600;
+  const cx0 = 21;   // left sideline (~3.5% of 600)
+  const cy0 = 24;   // top baseline (~4.0% of 600)
+  const cw = 558;   // court width (15m -> 93% of 600)
+  const ch = 543;   // court height (14m -> 90.5% of 600)
 
   return (
     <div>
@@ -91,49 +79,82 @@ export function ShotChartFiba({ shots }: { shots: ShotChartZonaRow[] }) {
         </span>
       </div>
 
-      <figure className="overflow-hidden rounded-lg border border-slate-200 bg-white p-3">
-        <svg viewBox="0 0 720 512" width="100%" role="img" aria-label="Mapa de tiros en media cancha FIBA">
-          <rect x={cx0} y={cy0} width={cw} height={ch} fill="#F8FAFC" stroke="#94A3B8" strokeWidth="1.4" />
-          <rect x={px1} y={pyt} width={px2 - px1} height={cy0 + ch - pyt} fill="#EEF2F7" stroke="#94A3B8" strokeWidth="1.2" />
-          <path d={`M ${bx - rftx} ${pyt} A ${rftx} ${rfty} 0 0 1 ${bx + rftx} ${pyt}`} fill="none" stroke="#94A3B8" strokeWidth="1.2" />
-          <line x1={cl} y1={cy0 + ch} x2={cl} y2={arcY} stroke="#64748B" strokeWidth="1.4" />
-          <line x1={cr} y1={cy0 + ch} x2={cr} y2={arcY} stroke="#64748B" strokeWidth="1.4" />
-          <path d={`M ${cl} ${arcY} A ${r3x} ${r3y} 0 0 1 ${cr} ${arcY}`} fill="none" stroke="#64748B" strokeWidth="1.4" />
-          <line x1={bx - 28} y1={my(1.2)} x2={bx + 28} y2={my(1.2)} stroke="#0F172A" strokeWidth="2.4" />
-          <circle cx={bx} cy={by} r="7.5" fill="none" stroke="#B91C1C" strokeWidth="2" />
+      <figure className="overflow-hidden rounded-xl border border-[#DCE2EA] bg-white p-3">
+        <svg
+          viewBox={`0 0 ${vw} ${vh}`}
+          className="mx-auto w-full max-w-[540px] rounded-lg"
+          role="img"
+          aria-label="Mapa de tiros en media cancha FIBA"
+        >
+          <image
+            href="/images/fiba-half-court.jpg"
+            x="0"
+            y="0"
+            width={vw}
+            height={vh}
+            preserveAspectRatio="xMidYMid slice"
+          />
 
+          {/* Errados (debajo) */}
           {filtered
             .filter((s) => s.Anotado === 0)
             .map((s, idx) => {
               const xf = s.X > 50 ? 100 - s.X : s.X;
               const yf = s.X > 50 ? 100 - s.Y : s.Y;
-              const sx = Math.max(cx0 + 5, Math.min(cx0 + cw - 5, cx0 + (yf / 100) * cw));
-              const sy = Math.max(cy0 + 5, Math.min(cy0 + ch - 5, cy0 + ch - (xf / 50) * ch));
+              const sx = Math.max(cx0 + 6, Math.min(cx0 + cw - 6, cx0 + (yf / 100) * cw));
+              const sy = Math.max(cy0 + 6, Math.min(cy0 + ch - 6, cy0 + (xf / 50) * ch));
               return (
-                <circle key={`m-${idx}`} cx={sx} cy={sy} r="4.8" fill="#B91C1C" fillOpacity="0.38">
+                <circle
+                  key={`m-${idx}`}
+                  cx={sx}
+                  cy={sy}
+                  r="6"
+                  fill="#B91C1C"
+                  fillOpacity="0.48"
+                  stroke="#FFFFFF"
+                  strokeOpacity="0.7"
+                  strokeWidth="0.9"
+                >
                   <title>{`${formatFecha(s.Fecha)} · ${s.Zona} · ${s.Subtipo} (Errado)`}</title>
                 </circle>
               );
             })}
+
+          {/* Convertidos (encima, alto contraste sobre parquet) */}
           {filtered
             .filter((s) => s.Anotado === 1)
             .map((s, idx) => {
               const xf = s.X > 50 ? 100 - s.X : s.X;
               const yf = s.X > 50 ? 100 - s.Y : s.Y;
-              const sx = Math.max(cx0 + 5, Math.min(cx0 + cw - 5, cx0 + (yf / 100) * cw));
-              const sy = Math.max(cy0 + 5, Math.min(cy0 + ch - 5, cy0 + ch - (xf / 50) * ch));
+              const sx = Math.max(cx0 + 6, Math.min(cx0 + cw - 6, cx0 + (yf / 100) * cw));
+              const sy = Math.max(cy0 + 6, Math.min(cy0 + ch - 6, cy0 + (xf / 50) * ch));
               return (
-                <circle key={`c-${idx}`} cx={sx} cy={sy} r="5.5" fill="#0F3578" fillOpacity="0.85" stroke="#FFFFFF" strokeWidth="0.9">
+                <circle
+                  key={`c-${idx}`}
+                  cx={sx}
+                  cy={sy}
+                  r="6.6"
+                  fill="#0F3578"
+                  fillOpacity="0.92"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.4"
+                >
                   <title>{`${formatFecha(s.Fecha)} · ${s.Zona} · ${s.Subtipo} (Convertido)`}</title>
                 </circle>
               );
             })}
-
-          <circle cx="215" cy="496" r="5" fill="#0F3578" fillOpacity="0.88" />
-          <text x="227" y="501" fontSize="13" fill="#0F172A">Convertidos ({made})</text>
-          <circle cx="395" cy="496" r="5" fill="#B91C1C" fillOpacity="0.48" />
-          <text x="407" y="501" fontSize="13" fill="#0F172A">Errados ({filtered.length - made})</text>
         </svg>
+
+        <figcaption className="mt-2.5 flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-slate-700">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-3 w-3 rounded-full border border-white bg-[#0F3578] shadow-xs" aria-hidden="true" />
+            Convertidos ({made})
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="inline-block h-3 w-3 rounded-full bg-[#B91C1C]/55" aria-hidden="true" />
+            Errados ({filtered.length - made})
+          </span>
+        </figcaption>
       </figure>
     </div>
   );

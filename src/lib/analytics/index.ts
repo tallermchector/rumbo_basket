@@ -4,3 +4,4 @@ export * from "./zones";
 export * from "./pbp";
 export * from "./splits";
 export * from "./archetypes";
+export * from "./simulator-core";
