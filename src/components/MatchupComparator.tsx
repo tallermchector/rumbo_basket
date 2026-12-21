@@ -4,6 +4,7 @@ import { startTransition, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeftRight } from "lucide-react";
+import { TeamLogo } from "@/components/TeamLogo";
 import type { PartidoRow, TeamSummary, ZonaEquipoRow } from "@/lib/types";
 import { formatFecha } from "@/lib/utils";
 
@@ -133,16 +134,24 @@ export function MatchupComparator({
           <thead className="bg-slate-50">
             <tr>
               <th className="border-b-2 border-slate-900 px-4 py-2.5 text-right font-mono text-xs text-[#0F3578]">
-                <Link href={`/equipos/${teamA.slug}`} className="rounded hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]">
-                  {teamA.equipo}
+                <Link
+                  href={`/equipos/${teamA.slug}`}
+                  className="inline-flex items-center justify-end gap-1.5 rounded hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
+                >
+                  <span>{teamA.equipo}</span>
+                  <TeamLogo team={teamA.equipo} slug={teamA.slug} size="sm" />
                 </Link>
               </th>
               <th className="border-b-2 border-slate-900 px-4 py-2.5 text-center font-mono text-xs text-slate-600">
                 Métrica
               </th>
               <th className="border-b-2 border-slate-900 px-4 py-2.5 text-left font-mono text-xs text-[#B91C1C]">
-                <Link href={`/equipos/${teamB.slug}`} className="rounded hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]">
-                  {teamB.equipo}
+                <Link
+                  href={`/equipos/${teamB.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]"
+                >
+                  <TeamLogo team={teamB.equipo} slug={teamB.slug} size="sm" />
+                  <span>{teamB.equipo}</span>
                 </Link>
               </th>
             </tr>

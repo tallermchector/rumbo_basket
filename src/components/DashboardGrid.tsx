@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
+import { TeamLogo } from "@/components/TeamLogo";
 import type { TeamSummary } from "@/lib/types";
 
 interface LedgerMetric {
@@ -79,20 +80,23 @@ export function DashboardGrid({ teams }: { teams: TeamSummary[] }) {
     >
       {/* Líder global en NetRtg */}
       <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-slate-900 pb-3.5">
-        <div>
-          <p className="text-xs font-medium text-slate-500">
-            Líder de eficiencia neta
-          </p>
-          <div className="mt-0.5 flex items-baseline gap-2.5">
-            <Link
-              href={`/equipos/${leader.slug}`}
-              className="font-display text-3xl font-extrabold leading-none tracking-tight text-slate-900 transition-colors duration-150 hover:text-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] rounded"
-            >
-              {leader.equipo}
-            </Link>
-            <span className="font-mono text-xs tabular-nums text-slate-500">
-              {leader.pg}-{leader.pp}
-            </span>
+        <div className="flex items-center gap-3">
+          <TeamLogo team={leader.equipo} slug={leader.slug} size="lg" priority />
+          <div>
+            <p className="text-xs font-medium text-slate-500">
+              Líder de eficiencia neta
+            </p>
+            <div className="mt-0.5 flex items-baseline gap-2.5">
+              <Link
+                href={`/equipos/${leader.slug}`}
+                className="font-display text-3xl font-extrabold leading-none tracking-tight text-slate-900 transition-colors duration-150 hover:text-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] rounded"
+              >
+                {leader.equipo}
+              </Link>
+              <span className="font-mono text-xs tabular-nums text-slate-500">
+                {leader.pg}-{leader.pp}
+              </span>
+            </div>
           </div>
         </div>
         <div className="text-right">

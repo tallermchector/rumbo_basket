@@ -7,6 +7,7 @@ import {
   getPlayerShotQuality,
 } from "@/lib/data/advanced";
 import { ShotChartFiba } from "@/components/ShotChartFiba";
+import { TeamLogo } from "@/components/TeamLogo";
 import { ArchetypeBadge } from "@/components/scouting/ArchetypeBadge";
 import { KpiDeltaCard } from "@/components/scouting/KpiDeltaCard";
 import { formatFecha } from "@/lib/utils";
@@ -62,8 +63,11 @@ export default async function PlayerPage({
               </h1>
               <ArchetypeBadge archetype={archetype} />
             </div>
-            <p className="mt-1 font-mono text-sm text-slate-600">
-              {p.equipo} · Posición: {p.posicion} · Dorsal #{p.camiseta} · {p.pj} PJ · {p.season.min.toFixed(1)} MIN/PJ · Plus/Minus {p.pmAvg >= 0 ? "+" : ""}{p.pmAvg.toFixed(1)}
+            <p className="mt-1 flex flex-wrap items-center gap-1.5 font-mono text-sm text-slate-600">
+              <TeamLogo team={p.equipo} slug={p.teamSlug} size="xs" priority />
+              <span>
+                {p.equipo} · Posición: {p.posicion} · Dorsal #{p.camiseta} · {p.pj} PJ · {p.season.min.toFixed(1)} MIN/PJ · Plus/Minus {p.pmAvg >= 0 ? "+" : ""}{p.pmAvg.toFixed(1)}
+              </span>
             </p>
             {(p.profile || hasScoringSplits) && (
               <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">

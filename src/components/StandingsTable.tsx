@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { startTransition, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, Search, X } from "lucide-react";
+import { TeamLogo } from "@/components/TeamLogo";
 import type { TeamSummary } from "@/lib/types";
 
 type SortKey =
@@ -150,20 +151,23 @@ export function StandingsTable({ teams }: { teams: TeamSummary[] }) {
                   className="group border-b border-slate-100 transition-colors duration-150 even:bg-slate-50/50 hover:bg-[#EBF1FB]/55"
                 >
                   <td className="sticky left-0 z-10 whitespace-nowrap bg-white px-3 py-2.5 transition-colors duration-150 group-even:bg-slate-50 group-hover:bg-[#EBF1FB]/80">
-                    <span className="mr-2 inline-block w-4 text-right font-mono text-xs tabular-nums text-slate-400">
-                      {idx + 1}
-                    </span>
-                    <Link
-                      href={`/equipos/${t.slug}`}
-                      className="rounded font-semibold text-slate-900 transition-colors duration-150 hover:text-[#0F3578] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
-                    >
-                      {t.equipo}
-                    </Link>
-                    {t.sancion !== 0 && (
-                      <span className="ml-1.5 rounded border border-red-100 bg-red-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#B91C1C]">
-                        {t.sancion}
+                    <div className="flex items-center gap-2">
+                      <span className="inline-block w-4 shrink-0 text-right font-mono text-xs tabular-nums text-slate-400">
+                        {idx + 1}
                       </span>
-                    )}
+                      <TeamLogo team={t.equipo} slug={t.slug} size="sm" />
+                      <Link
+                        href={`/equipos/${t.slug}`}
+                        className="rounded font-semibold text-slate-900 transition-colors duration-150 hover:text-[#0F3578] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
+                      >
+                        {t.equipo}
+                      </Link>
+                      {t.sancion !== 0 && (
+                        <span className="rounded border border-red-100 bg-red-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#B91C1C]">
+                          {t.sancion}
+                        </span>
+                      )}
+                    </div>
                   </td>
                   <td className="whitespace-nowrap px-2 py-2.5 text-center font-mono text-xs tabular-nums text-slate-700">
                     {t.pj} ({t.pg}-{t.pp})

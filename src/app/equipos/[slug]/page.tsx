@@ -8,6 +8,7 @@ import {
   getTeamSplits,
 } from "@/lib/data/advanced";
 import { LineupsTable } from "@/components/LineupsTable";
+import { TeamLogo } from "@/components/TeamLogo";
 import { FibaZoneCourtSvg } from "@/components/scouting/FibaZoneCourtSvg";
 import { KpiDeltaCard } from "@/components/scouting/KpiDeltaCard";
 import { PercentileBar } from "@/components/scouting/PercentileBar";
@@ -82,16 +83,19 @@ export default async function TeamPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#0F3578] pb-4">
-        <div>
-          <Link href="/" className="no-print text-xs font-medium text-[#0F3578] hover:underline">
-            ← Volver al tablero LUB
-          </Link>
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">
-            Scouting Colectivo: {s.equipo}
-          </h1>
-          <p className="mt-1 font-mono text-sm text-slate-600">
-            Récord {s.pg}-{s.pp} ({s.pj} PJ) · {s.ptsTabla} pts tabla{s.sancion !== 0 ? ` (sanción FUBB ${s.sancion})` : ""} · Pace {s.pace.toFixed(1)} pos/PJ
-          </p>
+        <div className="flex items-center gap-3.5">
+          <TeamLogo team={s.equipo} slug={s.slug} size="xl" priority />
+          <div>
+            <Link href="/" className="no-print text-xs font-medium text-[#0F3578] hover:underline">
+              ← Volver al tablero LUB
+            </Link>
+            <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">
+              Scouting Colectivo: {s.equipo}
+            </h1>
+            <p className="mt-1 font-mono text-sm text-slate-600">
+              Récord {s.pg}-{s.pp} ({s.pj} PJ) · {s.ptsTabla} pts tabla{s.sancion !== 0 ? ` (sanción FUBB ${s.sancion})` : ""} · Pace {s.pace.toFixed(1)} pos/PJ
+            </p>
+          </div>
         </div>
         <Link
           href={`/comparador?a=${s.slug}`}

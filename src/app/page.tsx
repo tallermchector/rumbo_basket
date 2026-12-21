@@ -15,6 +15,9 @@ export default function HomePage() {
       <section className="stagger-1 border-b-2 border-slate-900 pb-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
+            <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0EA5E9]">
+              Rumbo Basket · Scouting Oficial LUB 26/27
+            </p>
             <h1 className="font-display text-4xl font-extrabold leading-[0.98] tracking-tight text-slate-900 sm:text-5xl">
               Tablero General LUB 2026/2027
             </h1>

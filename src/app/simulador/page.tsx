@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getScheduleGames } from "@/lib/analytics/simulator";
+import { TeamLogo } from "@/components/TeamLogo";
 import { formatFecha } from "@/lib/utils";
 import { ArrowRight, FlaskConical, CalendarClock, History } from "lucide-react";
 
@@ -65,8 +66,12 @@ export default function SimuladorIndexPage() {
                   {formatFecha(featuredFuture.fecha)} · #{featuredFuture.id}
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-slate-900 group-hover:text-[#0F3578]">
-                {featuredFuture.local} vs. {featuredFuture.visitante}
+              <h2 className="mt-3 flex flex-wrap items-center gap-2 font-display text-2xl font-extrabold leading-tight tracking-tight text-slate-900 group-hover:text-[#0F3578] sm:text-3xl">
+                <TeamLogo team={featuredFuture.local} size="lg" priority />
+                <span>{featuredFuture.local}</span>
+                <span className="text-lg font-bold text-slate-400">vs.</span>
+                <TeamLogo team={featuredFuture.visitante} size="lg" priority />
+                <span>{featuredFuture.visitante}</span>
               </h2>
               <p className="mt-1 text-xs text-slate-500">
                 {featuredFuture.sede} · {featuredFuture.resultadoOHora}
@@ -94,8 +99,12 @@ export default function SimuladorIndexPage() {
                   {formatFecha(featuredBacktest.fecha)} · #{featuredBacktest.id}
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-slate-900 group-hover:text-[#0F3578]">
-                {featuredBacktest.local} vs. {featuredBacktest.visitante}
+              <h2 className="mt-3 flex flex-wrap items-center gap-2 font-display text-2xl font-extrabold leading-tight tracking-tight text-slate-900 group-hover:text-[#0F3578] sm:text-3xl">
+                <TeamLogo team={featuredBacktest.local} size="lg" priority />
+                <span>{featuredBacktest.local}</span>
+                <span className="text-lg font-bold text-slate-400">vs.</span>
+                <TeamLogo team={featuredBacktest.visitante} size="lg" priority />
+                <span>{featuredBacktest.visitante}</span>
               </h2>
               <p className="mt-1 text-xs text-slate-500">
                 Real: <span className="font-mono font-semibold text-slate-800">{featuredBacktest.resultadoOHora}</span> · Sin fuga de datos
