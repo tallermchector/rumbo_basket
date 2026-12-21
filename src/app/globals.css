@@ -111,12 +111,63 @@ h2 {
 .court-zone {
   transition:
     fill 160ms var(--ease-out),
-    stroke 160ms var(--ease-out);
+    fill-opacity 160ms var(--ease-out),
+    stroke 160ms var(--ease-out),
+    stroke-width 160ms var(--ease-out),
+    opacity 160ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .court-zone:hover {
-    filter: brightness(0.97);
+    filter: brightness(0.96);
+  }
+}
+
+/* Marcadores de tiro (convertidos y errados) en ShotChartFiba */
+.shot-marker {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shot-marker:hover {
+    transform: scale(1.42);
+  }
+}
+
+.shot-marker[data-active="true"] {
+  transform: scale(1.55);
+}
+
+/* Tarjeta/tooltip de lectura en cancha (entra con opacidad + desplazamiento sutil) */
+@keyframes court-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.court-tooltip {
+  animation: court-tip-in 160ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-marker {
+    transition: opacity 120ms ease;
+  }
+  .shot-marker:hover,
+  .shot-marker[data-active="true"] {
+    transform: none;
+  }
+  .court-tooltip {
+    animation: vt-fade 120ms ease both;
   }
 }
 
