@@ -6,7 +6,12 @@ import {
   getEquiposPartido,
   getPartidos,
 } from "../data";
-import type { BoxscoreJugadorRow, EquipoPartidoRow } from "../types";
+import { getActiveCsvDir, resolveFixtureCsvPath } from "../csv/loader";
+import type {
+  BoxscoreJugadorRow,
+  EquipoPartidoRow,
+  PrecomputedSimulationJson,
+} from "../types";
 import { num, parseMin, sortFechaKey } from "../utils";
 import {
   runMonteCarloFromSnapshot,
@@ -37,6 +42,12 @@ interface ScheduleCsvRow {
 }
 
 let cachedSchedule: ScheduleGame[] | null = null;
+let cachedSchedulePath: string | null = null;
+
+export function clearScheduleCache(): void {
+  cachedSchedule = null;
+  cachedSchedulePath = null;
+}
 
 function parseScoreText(text: string): { ptsLocal?: number; ptsVisitante?: number } {
   const m = String(text ?? "").trim().match(/^(\d+)\s*:\s*(\d+)$/);
@@ -45,16 +56,17 @@ function parseScoreText(text: string): { ptsLocal?: number; ptsVisitante?: numbe
 }
 
 /**
- * Lee el fixture completo (`docs/referencia/datos/partidos_lub_26_27.csv`),
+ * Lee el fixture completo (`partidos_lub_26_27.csv`) desde la ubicación activa
+ * (`CSV_DATA_DIR`, `scripts/`, `data/` o `docs/referencia/datos/`),
  * preservando `Fecha` como texto y ordenando en calendario hemisferio sur (oct->jun).
  */
 export function getScheduleGames(): ScheduleGame[] {
-  if (cachedSchedule) return cachedSchedule;
+  const filePath = resolveFixtureCsvPath();
+  if (cachedSchedule && cachedSchedulePath === filePath) return cachedSchedule;
 
   const boxIds = new Set(getPartidos().map((p) => num(p.ID_Partido)));
-  const filePath = path.join(process.cwd(), "docs", "referencia", "datos", "partidos_lub_26_27.csv");
 
-  if (!fs.existsSync(filePath)) {
+  if (!filePath || !fs.existsSync(filePath)) {
     const fallback = getPartidos().map((p) => ({
       id: num(p.ID_Partido),
       fecha: String(p.Fecha),
@@ -70,6 +82,7 @@ export function getScheduleGames(): ScheduleGame[] {
       ptsVisitante: num(p.PTS_Visitante),
     }));
     cachedSchedule = fallback;
+    cachedSchedulePath = filePath;
     return fallback;
   }
 
@@ -104,7 +117,30 @@ export function getScheduleGames(): ScheduleGame[] {
     .sort((a, b) => sortFechaKey(a.fecha) - sortFechaKey(b.fecha) || a.id - b.id);
 
   cachedSchedule = games;
+  cachedSchedulePath = filePath;
   return games;
+}
+
+/**
+ * Lee una simulación precalculada por `06_simulador_backtest.py` (`simulaciones_{ID}.json`)
+ * si existe en el directorio de datos activo.
+ */
+export function getPrecomputedSimulation(
+  partidoId: number | string
+): PrecomputedSimulationJson | null {
+  const safeId = String(partidoId ?? "").trim();
+  if (!/^\d+$/.test(safeId)) return null;
+
+  const dir = getActiveCsvDir();
+  const fullPath = path.join(dir, `simulaciones_${safeId}.json`);
+  if (!fs.existsSync(fullPath)) return null;
+
+  try {
+    const raw = fs.readFileSync(fullPath, "utf-8").replace(/^\uFEFF/, "");
+    return JSON.parse(raw) as PrecomputedSimulationJson;
+  } catch {
+    return null;
+  }
 }
 
 function mean(values: number[]): number {

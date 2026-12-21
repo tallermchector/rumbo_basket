@@ -28,6 +28,14 @@ export default async function PlayerPage({
   const shotQuality = getPlayerShotQuality(p.equipo, p.jugador);
   const onOff = getPlayerOnOff(p.equipo, p.jugador);
   const low3pa = p.season.totals.p3a > 0 && p.season.totals.p3a < 50;
+  const initials = p.jugador
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+  const hasScoringSplits =
+    p.season.ptsPintura > 0 || p.season.pts2daOp > 0 || p.season.ptsContra > 0;
 
   return (
     <div className="space-y-6">
@@ -35,15 +43,52 @@ export default async function PlayerPage({
         <Link href={`/equipos/${p.teamSlug}`} className="no-print text-xs font-medium text-[#0F3578] hover:underline">
           ← Volver a {p.equipo}
         </Link>
-        <div className="mt-1 flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            {p.jugador}
-          </h1>
-          <ArchetypeBadge archetype={archetype} />
+        <div className="mt-2 flex flex-wrap items-center gap-4">
+          {p.photoUrl ? (
+            <img
+              src={p.photoUrl}
+              alt={p.jugador}
+              className="h-20 w-20 shrink-0 rounded-full border border-slate-200 bg-slate-100 object-cover object-top"
+            />
+          ) : (
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#0F3578]/10 font-mono text-xl font-bold text-[#0F3578]">
+              {initials || "RB"}
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                {p.jugador}
+              </h1>
+              <ArchetypeBadge archetype={archetype} />
+            </div>
+            <p className="mt-1 font-mono text-sm text-slate-600">
+              {p.equipo} · Posición: {p.posicion} · Dorsal #{p.camiseta} · {p.pj} PJ · {p.season.min.toFixed(1)} MIN/PJ · Plus/Minus {p.pmAvg >= 0 ? "+" : ""}{p.pmAvg.toFixed(1)}
+            </p>
+            {(p.profile || hasScoringSplits) && (
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                {p.profile?.nacionalidad && <span>{p.profile.nacionalidad}</span>}
+                {p.profile?.altura && <span>Altura: {p.profile.altura}</span>}
+                {p.profile?.fechaNacimiento && <span>Nac.: {p.profile.fechaNacimiento}</span>}
+                {hasScoringSplits && (
+                  <span className="font-mono text-[11px] text-slate-600">
+                    Pintura {p.season.ptsPintura.toFixed(1)} · 2da Op. {p.season.pts2daOp.toFixed(1)} · Contraataque {p.season.ptsContra.toFixed(1)}
+                  </span>
+                )}
+                {p.profile?.urlPerfil && (
+                  <a
+                    href={p.profile.urlPerfil}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="no-print font-medium text-[#0F3578] hover:underline"
+                  >
+                    Perfil FUBB ↗
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
         </div>
-        <p className="mt-1 font-mono text-sm text-slate-600">
-          {p.equipo} · Posición: {p.posicion} · Dorsal #{p.camiseta} · {p.pj} PJ · {p.season.min.toFixed(1)} MIN/PJ · Plus/Minus {p.pmAvg >= 0 ? "+" : ""}{p.pmAvg.toFixed(1)}
-        </p>
         {low3pa && (
           <p className="mt-2 inline-flex items-center rounded bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
             ⚠ {p.season.totals.p3a} 3PA (&lt;50 intentos: posible regresión a la media)

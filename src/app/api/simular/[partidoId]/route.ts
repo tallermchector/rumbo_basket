@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { simulatePartido } from "@/lib/analytics/simulator";
+import {
+  getPrecomputedSimulation,
+  simulatePartido,
+} from "@/lib/analytics/simulator";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +15,7 @@ const querySchema = z.object({
   form: z.enum(["sea", "l5"]).optional(),
   locAdj: z.coerce.number().min(-25).max(25).optional(),
   visAdj: z.coerce.number().min(-25).max(25).optional(),
+  source: z.enum(["live", "precomputed"]).default("live"),
 });
 
 export async function GET(
@@ -30,7 +34,7 @@ export async function GET(
 
   const sp = req.nextUrl.searchParams;
   const rawParams: Record<string, string> = {};
-  for (const key of ["sims", "seed", "pace", "homeAdv", "form", "locAdj", "visAdj"]) {
+  for (const key of ["sims", "seed", "pace", "homeAdv", "form", "locAdj", "visAdj", "source"]) {
     const val = sp.get(key);
     if (val !== null && val !== "") {
       rawParams[key] = val;
@@ -48,7 +52,18 @@ export async function GET(
     );
   }
 
-  const result = simulatePartido(partidoId, parsed.data);
+  const { source, ...simOptions } = parsed.data;
+  if (source === "precomputed") {
+    const precomputed = getPrecomputedSimulation(partidoId);
+    if (precomputed) {
+      return NextResponse.json({
+        source: "precomputed",
+        ...precomputed,
+      });
+    }
+  }
+
+  const result = simulatePartido(partidoId, simOptions);
   if (!result) {
     return NextResponse.json(
       { error: `No se encontró el partido ${partidoId} en el fixture LUB.` },
@@ -56,5 +71,9 @@ export async function GET(
     );
   }
 
-  return NextResponse.json(result);
+  return NextResponse.json({
+    source: "live",
+    hasPrecomputed: getPrecomputedSimulation(partidoId) !== null,
+    ...result,
+  });
 }

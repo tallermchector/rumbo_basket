@@ -1,9 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
 import { readCsvFile } from "./csv/loader";
 import type {
   BoxscoreJugadorRow,
   ConexionAsistenciaRow,
   EquipoPartidoRow,
   PartidoRow,
+  PerfilJugadorFubbRow,
   QuintetoRow,
   ShotChartZonaRow,
   TeamSummary,
@@ -13,7 +16,14 @@ import type {
   ZonaJugadorRow,
   ZonaLigaBenchmarkRow,
 } from "./types";
-import { SANCIONES_LUB_26_27, num, parseMin, slugify, sortFechaKey } from "./utils";
+import {
+  SANCIONES_LUB_26_27,
+  normalizePersonKey,
+  num,
+  parseMin,
+  slugify,
+  sortFechaKey,
+} from "./utils";
 
 function readCsv<T>(filename: string): T[] {
   return readCsvFile<T>(filename);
@@ -63,6 +73,51 @@ export function getZonasPorEquipo(): ZonaEquipoRow[] {
 
 export function getZonasPorJugador(): ZonaJugadorRow[] {
   return readCsv<ZonaJugadorRow>("zonas_por_jugador.csv");
+}
+
+export function getPerfilesJugadoresFubb(): PerfilJugadorFubbRow[] {
+  return readCsv<PerfilJugadorFubbRow>("perfiles_jugadores_fubb.csv");
+}
+
+/**
+ * Resuelve la URL pública de la foto de un jugador priorizando copia local
+ * en `public/fotos_jugadores/`, con fallback a la URL oficial de Genius Sports.
+ */
+export function resolvePlayerPhotoUrl(profile: PerfilJugadorFubbRow | null): string | null {
+  if (!profile) return null;
+  if (profile.Foto_Local) {
+    const basename = path.basename(profile.Foto_Local.replace(/\\/g, "/"));
+    if (basename && /^[a-zA-Z0-9._-]+$/.test(basename)) {
+      const publicPath = path.join(process.cwd(), "public", "fotos_jugadores", basename);
+      if (fs.existsSync(publicPath)) {
+        return `/fotos_jugadores/${basename}`;
+      }
+    }
+  }
+  const remote = String(profile.URL_Foto ?? "").trim();
+  if (remote.startsWith("https://") || remote.startsWith("http://")) {
+    return remote;
+  }
+  return null;
+}
+
+export function findPlayerProfile(
+  equipo: string,
+  jugador: string
+): { profile: PerfilJugadorFubbRow | null; photoUrl: string | null } {
+  const perfiles = getPerfilesJugadoresFubb();
+  if (perfiles.length === 0) return { profile: null, photoUrl: null };
+
+  const teamPlayerKey = normalizePersonKey(jugador, equipo);
+  const nameOnlyKey = normalizePersonKey(jugador);
+
+  const exact = perfiles.find((p) => normalizePersonKey(p.Nombre, p.Equipo) === teamPlayerKey);
+  const profile = exact ?? perfiles.find((p) => normalizePersonKey(p.Nombre) === nameOnlyKey) ?? null;
+
+  return {
+    profile,
+    photoUrl: resolvePlayerPhotoUrl(profile),
+  };
 }
 
 function assignRanks<T>(items: T[], getVal: (x: T) => number, asc = false): number[] {
@@ -223,11 +278,15 @@ export function getTeamDetail(slug: string) {
       const fta = rows.reduce((s, r) => s + num(r.FTA), 0);
       const ts = fga + 0.44 * fta > 0 ? (pts / (2 * (fga + 0.44 * fta))) * 100 : 0;
       const lastRow = rows[rows.length - 1];
+      const { profile, photoUrl } = findPlayerProfile(summary.equipo, jugador);
       return {
         jugador,
         slug: slugify(jugador),
         camiseta: num(lastRow?.Camiseta),
-        posicion: lastRow?.Posicion || "—",
+        posicion: lastRow?.Posicion || profile?.Posicion || "—",
+        photoUrl,
+        nacionalidad: profile?.Nacionalidad || "",
+        altura: profile?.Altura || "",
         pj,
         min: tmin / pj,
         pts: pts / pj,
@@ -343,6 +402,11 @@ export function getPlayerDetail(teamSlug: string, playerSlug: string) {
   const tap = rows.reduce((s, r) => s + num(r.TAP), 0);
   const eff = rows.reduce((s, r) => s + num(r.EFF), 0);
   const pmAvg = rows.reduce((s, r) => s + num(r.PlusMinus), 0) / pj;
+  const ptsPintura = rows.reduce((s, r) => s + num(r.PTS_Pintura), 0);
+  const pts2daOp = rows.reduce((s, r) => s + num(r.PTS_2da_Op), 0);
+  const ptsContra = rows.reduce((s, r) => s + num(r.PTS_Contraataque), 0);
+  const tapRec = rows.reduce((s, r) => s + num(r.TAP_Rec), 0);
+  const { profile, photoUrl } = findPlayerProfile(equipo, jugador);
 
   const l5 = rows.slice(-5);
   const l5Min = l5.reduce((s, r) => s + parseMin(r.MIN), 0);
@@ -455,7 +519,17 @@ export function getPlayerDetail(teamSlug: string, playerSlug: string) {
     teamSlug,
     jugador,
     camiseta,
-    posicion,
+    posicion: posicion !== "—" ? posicion : profile?.Posicion || "—",
+    photoUrl,
+    profile: profile
+      ? {
+          idFubb: profile.ID_Jugador_FUBB,
+          fechaNacimiento: profile.Fecha_Nacimiento,
+          nacionalidad: profile.Nacionalidad,
+          altura: profile.Altura,
+          urlPerfil: profile.URL_Perfil,
+        }
+      : null,
     pj,
     pmAvg,
     season: {
@@ -470,6 +544,10 @@ export function getPlayerDetail(teamSlug: string, playerSlug: string) {
       tap: tap / pj,
       tov: tov / pj,
       eff: eff / pj,
+      ptsPintura: ptsPintura / pj,
+      pts2daOp: pts2daOp / pj,
+      ptsContra: ptsContra / pj,
+      tapRec: tapRec / pj,
       totals: { p2m, p2a, p3m, p3a, ftm, fta },
     },
     last5: {
