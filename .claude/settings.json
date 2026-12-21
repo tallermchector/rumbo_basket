@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "agent-design@anthropic-plugin-directory": true
+  }
+}
