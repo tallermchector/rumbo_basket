@@ -17,11 +17,11 @@ export function FourFactorsDuel({
   rows: DuelRow[];
 }) {
   return (
-    <div className="print-keep rounded-xl border border-[#DCE2EA] bg-white p-4">
-      <div className="mb-3 flex items-center justify-between text-xs font-bold uppercase tracking-wide">
-        <span className="text-[#0F3578]">{teamA}</span>
-        <span className="text-slate-400">Duelo Four Factors</span>
-        <span className="text-[#B91C1C]">{teamB}</span>
+    <div className="print-keep rounded-xl border border-[#DCE2EA] bg-white p-3.5 sm:p-4">
+      <div className="mb-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 text-xs font-bold uppercase tracking-wide">
+        <span className="truncate text-[#0F3578]">{teamA}</span>
+        <span className="whitespace-nowrap text-[10px] text-slate-400 sm:text-xs">Duelo Four Factors</span>
+        <span className="truncate text-right text-[#B91C1C]">{teamB}</span>
       </div>
       <div className="space-y-3">
         {rows.map((r) => {
@@ -32,9 +32,12 @@ export function FourFactorsDuel({
           const bWins = r.higherIsBetter ? r.bVal > r.aVal : r.bVal < r.aVal;
 
           return (
-            <div key={r.label} className="grid grid-cols-[54px_1fr_92px_1fr_54px] items-center gap-2">
+            <div
+              key={r.label}
+              className="grid grid-cols-[44px_minmax(0,1fr)_68px_minmax(0,1fr)_44px] items-center gap-1.5 sm:grid-cols-[58px_minmax(0,1fr)_96px_minmax(0,1fr)_58px] sm:gap-2"
+            >
               <span
-                className={`text-right font-mono text-xs tabular-nums ${
+                className={`text-right font-mono text-[11px] tabular-nums sm:text-xs ${
                   aWins ? "font-bold text-[#0F3578]" : "text-slate-600"
                 }`}
               >
@@ -46,7 +49,9 @@ export function FourFactorsDuel({
                   style={{ transform: `scaleX(${aRatio})` }}
                 />
               </div>
-              <span className="text-center text-[11px] font-semibold text-slate-700">{r.label}</span>
+              <span className="text-center text-[10px] font-semibold leading-tight text-slate-700 sm:text-[11px]">
+                {r.label}
+              </span>
               <div className="h-2.5 w-full overflow-hidden rounded-r bg-slate-100">
                 <div
                   className={`bar-scale h-full w-full origin-left rounded-r ${bWins ? "bg-[#B91C1C]" : "bg-[#B91C1C]/45"}`}
@@ -54,7 +59,7 @@ export function FourFactorsDuel({
                 />
               </div>
               <span
-                className={`text-left font-mono text-xs tabular-nums ${
+                className={`text-left font-mono text-[11px] tabular-nums sm:text-xs ${
                   bWins ? "font-bold text-[#B91C1C]" : "text-slate-600"
                 }`}
               >

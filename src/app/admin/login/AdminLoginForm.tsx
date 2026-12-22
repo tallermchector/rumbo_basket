@@ -56,8 +56,8 @@ export function AdminLoginForm() {
           <div className="mb-4 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
             <strong>Falta configurar Supabase Auth:</strong> definí{" "}
             <code className="font-mono">NEXT_PUBLIC_SUPABASE_URL</code> y{" "}
-            <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code> en{" "}
-            <code className="font-mono">.env.local</code>.
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> (o{" "}
+            <code className="font-mono">NEXT_PUBLIC_SUPABASE_ANON_KEY</code>).
           </div>
         )}
 

@@ -99,59 +99,66 @@ export default async function ComparatorPage({
             { title: `Dónde lastima ${teamA.equipo} a ${teamB.equipo}`, rows: edges.aToB, accent: "text-[#0F3578]" },
             { title: `Dónde lastima ${teamB.equipo} a ${teamA.equipo}`, rows: edges.bToA, accent: "text-[#B91C1C]" },
           ].map((panel) => (
-            <div key={panel.title} className="print-keep rounded-xl border border-[#DCE2EA] bg-white p-4">
+            <div key={panel.title} className="print-keep min-w-0 rounded-xl border border-[#DCE2EA] bg-white p-3.5 sm:p-4">
               <h2 className={`mb-2 text-xs font-bold uppercase tracking-wide ${panel.accent}`}>
                 {panel.title}
               </h2>
-              <table className="w-full border-collapse text-xs">
-                <thead className="border-b border-slate-200 text-slate-500">
-                  <tr>
-                    <th className="py-1.5 text-left">Zona</th>
-                    <th className="py-1.5 text-right">Atq</th>
-                    <th className="py-1.5 text-right">Def</th>
-                    <th className="py-1.5 text-right">Ventaja</th>
-                    <th className="py-1.5 text-right">Lectura</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {panel.rows.map((r) => (
-                    <tr key={r.zone} className="border-b border-slate-100 last:border-0">
-                      <td className="py-1.5 font-medium text-slate-800">{r.zone}</td>
-                      <td className="py-1.5 text-right font-mono">{r.offFgPct.toFixed(1)}%</td>
-                      <td className="py-1.5 text-right font-mono">{r.defOppFgPct.toFixed(1)}%</td>
-                      <td
-                        className={`py-1.5 text-right font-mono font-bold ${
-                          r.advantagePp >= 3
-                            ? "text-[#0F766E]"
-                            : r.advantagePp <= -3
-                              ? "text-[#B91C1C]"
-                              : "text-slate-600"
-                        }`}
-                      >
-                        {r.advantagePp > 0 ? "+" : ""}
-                        {r.advantagePp.toFixed(1)} pp
-                      </td>
-                      <td className="py-1.5 text-right">
-                        {r.lowSample ? (
-                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
-                            &lt;20 FGA
-                          </span>
-                        ) : r.flag === "foco" ? (
-                          <span className="rounded bg-[#CCFBF1] px-1.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
-                            Foco
-                          </span>
-                        ) : r.flag === "trampa" ? (
-                          <span className="rounded bg-[#FEE2E2] px-1.5 py-0.5 text-[10px] font-bold text-[#B91C1C]">
-                            Trampa
-                          </span>
-                        ) : (
-                          <span className="text-[10px] text-slate-400">Neutro</span>
-                        )}
-                      </td>
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label={panel.title}
+                className="overflow-x-auto"
+              >
+                <table className="w-full min-w-[320px] border-collapse text-xs">
+                  <thead className="border-b border-slate-200 text-slate-500">
+                    <tr>
+                      <th className="py-1.5 pr-2 text-left">Zona</th>
+                      <th className="whitespace-nowrap py-1.5 px-1.5 text-right">Atq</th>
+                      <th className="whitespace-nowrap py-1.5 px-1.5 text-right">Def</th>
+                      <th className="whitespace-nowrap py-1.5 px-1.5 text-right">Ventaja</th>
+                      <th className="whitespace-nowrap py-1.5 pl-1.5 text-right">Lectura</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {panel.rows.map((r) => (
+                      <tr key={r.zone} className="border-b border-slate-100 last:border-0">
+                        <td className="py-1.5 pr-2 font-medium text-slate-800">{r.zone}</td>
+                        <td className="whitespace-nowrap py-1.5 px-1.5 text-right font-mono tabular-nums">{r.offFgPct.toFixed(1)}%</td>
+                        <td className="whitespace-nowrap py-1.5 px-1.5 text-right font-mono tabular-nums">{r.defOppFgPct.toFixed(1)}%</td>
+                        <td
+                          className={`whitespace-nowrap py-1.5 px-1.5 text-right font-mono font-bold tabular-nums ${
+                            r.advantagePp >= 3
+                              ? "text-[#0F766E]"
+                              : r.advantagePp <= -3
+                                ? "text-[#B91C1C]"
+                                : "text-slate-600"
+                          }`}
+                        >
+                          {r.advantagePp > 0 ? "+" : ""}
+                          {r.advantagePp.toFixed(1)} pp
+                        </td>
+                        <td className="whitespace-nowrap py-1.5 pl-1.5 text-right">
+                          {r.lowSample ? (
+                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
+                              &lt;20 FGA
+                            </span>
+                          ) : r.flag === "foco" ? (
+                            <span className="rounded bg-[#CCFBF1] px-1.5 py-0.5 text-[10px] font-bold text-[#0F766E]">
+                              Foco
+                            </span>
+                          ) : r.flag === "trampa" ? (
+                            <span className="rounded bg-[#FEE2E2] px-1.5 py-0.5 text-[10px] font-bold text-[#B91C1C]">
+                              Trampa
+                            </span>
+                          ) : (
+                            <span className="text-[10px] text-slate-400">Neutro</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           ))}
         </section>

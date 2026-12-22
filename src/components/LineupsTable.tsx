@@ -13,29 +13,35 @@ export function LineupsTable({ lineups }: { lineups: QuintetoRow[] }) {
 
   return (
     <div>
-      <div className="no-print mb-3 flex items-center gap-3 text-xs text-slate-600">
+      <div className="no-print mb-3 flex flex-wrap items-center gap-3 text-xs text-slate-600">
         <label htmlFor="min-lin" className="font-medium">
-          Mínimo juntos: <strong className="font-mono">{minMinutes} min</strong>
+          Mínimo juntos: <strong className="font-mono tabular-nums">{minMinutes} min</strong>
         </label>
         <input
           id="min-lin"
+          name="min-lin"
           type="range"
           min={3}
           max={40}
           step={1}
           value={minMinutes}
           onChange={(e) => setMinMinutes(Number(e.target.value))}
-          className="h-1.5 w-44 accent-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] focus-visible:ring-offset-2 rounded"
+          className="h-2 w-full max-w-[14rem] flex-1 accent-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] focus-visible:ring-offset-2 rounded sm:flex-none"
         />
         <span aria-live="polite" className="font-mono tabular-nums text-slate-500">
           {filtered.length} quintetos
         </span>
       </div>
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-        <table className="w-full border-collapse text-sm">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Tabla de quintetos y eficiencia"
+        className="overflow-x-auto rounded-xl border border-slate-200 bg-white"
+      >
+        <table className="w-full min-w-[540px] border-collapse text-sm">
           <thead className="bg-slate-50">
             <tr>
-              <th className="border-b-2 border-slate-900 px-3 py-2 text-left font-mono text-xs font-semibold text-slate-600">
+              <th className="sticky-col-shadow sticky left-0 z-10 border-b-2 border-slate-900 bg-slate-50 px-3 py-2 text-left font-mono text-xs font-semibold text-slate-600">
                 Quinteto
               </th>
               <th className="border-b-2 border-slate-900 px-2.5 py-2 text-right font-mono text-xs font-semibold text-slate-600">
@@ -60,8 +66,8 @@ export function LineupsTable({ lineups }: { lineups: QuintetoRow[] }) {
           </thead>
           <tbody>
             {filtered.map((q) => (
-              <tr key={q.Quinteto} className="border-b border-slate-100 transition-colors duration-150 hover:bg-slate-50/70">
-                <td className="px-3 py-2 text-xs text-slate-800">{q.Quinteto}</td>
+              <tr key={q.Quinteto} className="group border-b border-slate-100 transition-colors duration-150 hover:bg-slate-50/70">
+                <td className="sticky-col-shadow sticky left-0 bg-white px-3 py-2 text-xs text-slate-800 group-hover:bg-slate-50">{q.Quinteto}</td>
                 <td className="whitespace-nowrap px-2.5 py-2 text-right font-mono text-slate-700">
                   {q.MIN.toFixed(1)}
                 </td>

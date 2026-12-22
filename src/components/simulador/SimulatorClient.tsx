@@ -703,7 +703,10 @@ export function SimulatorClient({ snapshot }: { snapshot: SimulationSnapshot }) 
       </section>
 
       {/* Tabs */}
-      <nav aria-label="Secciones del simulador" className="no-print flex flex-wrap gap-1.5 border-b border-slate-200 pb-2">
+      <nav
+        aria-label="Secciones del simulador"
+        className="no-print no-scrollbar -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto border-b border-slate-200 px-1 pb-2 sm:flex-wrap sm:overflow-visible"
+      >
         {TABS.map((t) => {
           const Icon = t.icon;
           const active = tab === t.key;
@@ -713,7 +716,7 @@ export function SimulatorClient({ snapshot }: { snapshot: SimulationSnapshot }) 
               type="button"
               onClick={() => setTab(t.key)}
               aria-current={active ? "page" : undefined}
-              className={`btn-press inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] ${
+              className={`btn-press inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] ${
                 active
                   ? "bg-[#0F3578] text-white"
                   : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"

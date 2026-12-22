@@ -170,11 +170,11 @@ export function ShotChartFiba({ shots }: { shots: ShotChartZonaRow[] }) {
   return (
     <div className="space-y-3">
       {/* Barra de controles */}
-      <div className="no-print flex flex-wrap items-center gap-2 text-xs">
+      <div className="no-print grid grid-cols-1 gap-2 text-xs sm:flex sm:flex-wrap sm:items-center">
         <div
           role="group"
           aria-label="Filtrar por resultado del tiro"
-          className="inline-flex overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+          className="grid w-full grid-cols-3 overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-0.5 sm:inline-flex sm:w-auto"
         >
           {(
             [
@@ -190,7 +190,7 @@ export function ShotChartFiba({ shots }: { shots: ShotChartZonaRow[] }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setResult(opt.id)}
-                className={`btn-press rounded-md px-2.5 py-1 font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] ${
+                className={`btn-press min-h-[38px] rounded-md px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] sm:min-h-0 sm:px-2.5 sm:text-xs ${
                   active
                     ? "bg-white font-semibold text-slate-900 shadow-xs"
                     : `${opt.tone ?? "text-slate-600"} hover:text-slate-900`
@@ -202,65 +202,70 @@ export function ShotChartFiba({ shots }: { shots: ShotChartZonaRow[] }) {
           })}
         </div>
 
-        <label htmlFor="shot-zona-filter" className="sr-only">
-          Filtrar por zona
-        </label>
-        <select
-          id="shot-zona-filter"
-          value={zona}
-          onChange={(e) => {
-            setZona(e.target.value);
-            setPinnedShotKey(null);
-          }}
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-slate-700 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
-        >
-          <option value="TODAS">Todas las zonas</option>
-          {zonas.map((z) => (
-            <option key={z} value={z}>
-              {z}
-            </option>
-          ))}
-        </select>
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+          <label htmlFor="shot-zona-filter" className="sr-only">
+            Filtrar por zona
+          </label>
+          <select
+            id="shot-zona-filter"
+            name="shot-zona"
+            value={zona}
+            onChange={(e) => {
+              setZona(e.target.value);
+              setPinnedShotKey(null);
+            }}
+            className="col-span-2 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-slate-700 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] sm:w-auto sm:py-1.5"
+          >
+            <option value="TODAS">Todas las zonas</option>
+            {zonas.map((z) => (
+              <option key={z} value={z}>
+                {z}
+              </option>
+            ))}
+          </select>
 
-        <label htmlFor="shot-period-filter" className="sr-only">
-          Filtrar por período
-        </label>
-        <select
-          id="shot-period-filter"
-          value={period}
-          onChange={(e) => {
-            setPeriod(e.target.value);
-            setPinnedShotKey(null);
-          }}
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-slate-700 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
-        >
-          <option value="TODOS">Todos los cuartos</option>
-          {periods.map((p) => (
-            <option key={p} value={String(p)}>
-              {periodLabel(p)}
-            </option>
-          ))}
-        </select>
+          <label htmlFor="shot-period-filter" className="sr-only">
+            Filtrar por período
+          </label>
+          <select
+            id="shot-period-filter"
+            name="shot-period"
+            value={period}
+            onChange={(e) => {
+              setPeriod(e.target.value);
+              setPinnedShotKey(null);
+            }}
+            className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-slate-700 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] sm:w-auto sm:py-1.5"
+          >
+            <option value="TODOS">Todos los cuartos</option>
+            {periods.map((p) => (
+              <option key={p} value={String(p)}>
+                {periodLabel(p)}
+              </option>
+            ))}
+          </select>
 
-        <label htmlFor="shot-game-filter" className="sr-only">
-          Filtrar por partido
-        </label>
-        <select
-          id="shot-game-filter"
-          value={gameId}
-          onChange={(e) => {
-            setGameId(e.target.value);
-            setPinnedShotKey(null);
-          }}
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-slate-700 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
-        >
-          <option value="TODOS">Todos los partidos</option>
-          {games.map(([id, label]) => (
-            <option key={id} value={String(id)}>
-              {label}
-            </option>
-          ))}
-        </select>
+          <label htmlFor="shot-game-filter" className="sr-only">
+            Filtrar por partido
+          </label>
+          <select
+            id="shot-game-filter"
+            name="shot-game"
+            value={gameId}
+            onChange={(e) => {
+              setGameId(e.target.value);
+              setPinnedShotKey(null);
+            }}
+            className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-slate-700 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] sm:w-auto sm:py-1.5"
+          >
+            <option value="TODOS">Todos los partidos</option>
+            {games.map(([id, label]) => (
+              <option key={id} value={String(id)}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       {/* KPIs vivos del recorte */}
@@ -429,7 +434,9 @@ export function ShotChartFiba({ shots }: { shots: ShotChartZonaRow[] }) {
             {selectedItem && (
               <div
                 key={selectedItem.key}
-                className="court-tooltip pointer-events-none absolute bottom-3 left-3 right-3 rounded-lg border border-slate-200 bg-white/95 px-3 py-2 text-xs shadow-md backdrop-blur-xs"
+                className={`court-tooltip absolute bottom-2 left-2 right-2 rounded-lg border border-slate-200 bg-white/95 px-3 py-2 text-xs shadow-md backdrop-blur-xs sm:bottom-3 sm:left-3 sm:right-3 ${
+                  pinnedShotKey === selectedItem.key ? "pointer-events-auto" : "pointer-events-none"
+                }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
@@ -448,9 +455,24 @@ export function ShotChartFiba({ shots }: { shots: ShotChartZonaRow[] }) {
                       ? `Convertido (+${shotPoints(selectedItem.shot)} pts)`
                       : "Errado"}
                   </span>
-                  <span className="font-mono text-[11px] tabular-nums text-slate-500">
-                    {formatFecha(selectedItem.shot.Fecha)} · {periodLabel(Number(selectedItem.shot.Periodo) || 1)}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] tabular-nums text-slate-500">
+                      {formatFecha(selectedItem.shot.Fecha)} · {periodLabel(Number(selectedItem.shot.Periodo) || 1)}
+                    </span>
+                    {pinnedShotKey === selectedItem.key && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPinnedShotKey(null);
+                          setActiveShotKey(null);
+                        }}
+                        aria-label="Cerrar detalle del tiro"
+                        className="rounded px-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-slate-600">
                   <span className="font-semibold text-slate-800">{selectedItem.shot.Zona}</span>

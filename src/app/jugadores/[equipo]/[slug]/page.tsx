@@ -49,10 +49,13 @@ export default async function PlayerPage({
             <img
               src={p.photoUrl}
               alt={p.jugador}
-              className="h-20 w-20 shrink-0 rounded-full border border-slate-200 bg-slate-100 object-cover object-top"
+              width={80}
+              height={80}
+              fetchPriority="high"
+              className="h-16 w-16 shrink-0 rounded-full border border-slate-200 bg-slate-100 object-cover object-top sm:h-20 sm:w-20"
             />
           ) : (
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#0F3578]/10 font-mono text-xl font-bold text-[#0F3578]">
+            <div aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-[#0F3578]/10 font-mono text-xl font-bold text-[#0F3578] sm:h-20 sm:w-20">
               {initials || "RB"}
             </div>
           )}
@@ -100,7 +103,7 @@ export default async function PlayerPage({
         )}
       </div>
 
-      <section className="editorial-kpis grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <section className="editorial-kpis grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-5">
         <KpiDeltaCard label="PTS / 40" value={p.per40.pts.toFixed(1)} subText={`${p.season.pts.toFixed(1)} PTS/PJ`} />
         <KpiDeltaCard label="REB / 40" value={p.per40.reb.toFixed(1)} subText={`${p.season.reb.toFixed(1)} REB/PJ`} />
         <KpiDeltaCard label="AST / 40" value={p.per40.ast.toFixed(1)} subText={`${p.season.ast.toFixed(1)} AST/PJ`} />
@@ -136,8 +139,13 @@ export default async function PlayerPage({
         />
       </section>
 
-      <section className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-        <table className="w-full border-collapse text-sm">
+      <section
+        tabIndex={0}
+        role="region"
+        aria-label="Estadísticas de temporada, últimos 5 partidos y Per-40"
+        className="overflow-x-auto rounded-xl border border-slate-200 bg-white"
+      >
+        <table className="w-full min-w-[580px] border-collapse text-sm">
           <thead className="bg-slate-50">
             <tr>
               <th className="border-b-2 border-slate-900 px-3 py-2 text-left font-mono text-xs text-slate-600">Tramo</th>

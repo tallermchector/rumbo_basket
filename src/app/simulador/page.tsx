@@ -128,8 +128,13 @@ export default function SimuladorIndexPage() {
             No hay partidos pendientes en el fixture.
           </p>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[#DCE2EA] bg-white">
-            <table className="w-full border-collapse text-sm">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Partidos programados para simular"
+            className="overflow-x-auto rounded-xl border border-[#DCE2EA] bg-white"
+          >
+            <table className="w-full min-w-[540px] border-collapse text-sm">
               <thead>
                 <tr className="border-b-2 border-slate-900 bg-slate-50 text-left font-mono text-xs text-slate-600">
                   <th className="px-3 py-2.5">Fecha</th>
@@ -159,7 +164,7 @@ export default function SimuladorIndexPage() {
                     <td className="whitespace-nowrap px-3 py-2.5 text-right">
                       <Link
                         href={`/simulador/${g.id}`}
-                        className="btn-press inline-flex items-center rounded-lg bg-[#0F3578] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B285C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
+                        className="btn-press inline-flex min-h-[36px] items-center rounded-lg bg-[#0F3578] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0B285C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
                       >
                         Simular
                       </Link>
@@ -177,8 +182,13 @@ export default function SimuladorIndexPage() {
         <h2 className="font-display text-2xl font-bold text-slate-900">
           Partidos finalizados — Auditoría backtest ({finished.length})
         </h2>
-        <div className="max-h-[480px] overflow-auto rounded-xl border border-[#DCE2EA] bg-white">
-          <table className="w-full border-collapse text-sm">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Partidos finalizados para auditoría backtest"
+          className="max-h-[480px] overflow-auto rounded-xl border border-[#DCE2EA] bg-white"
+        >
+          <table className="w-full min-w-[480px] border-collapse text-sm">
             <thead className="sticky top-0 z-10 bg-slate-50">
               <tr className="border-b-2 border-slate-900 text-left font-mono text-xs text-slate-600">
                 <th className="px-3 py-2.5">Fecha</th>
@@ -206,7 +216,7 @@ export default function SimuladorIndexPage() {
                   <td className="whitespace-nowrap px-3 py-2 text-right">
                     <Link
                       href={`/simulador/${g.id}`}
-                      className="btn-press inline-flex items-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-[#0F3578]/40 hover:text-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
+                      className="btn-press inline-flex min-h-[36px] items-center rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-[#0F3578]/40 hover:text-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
                     >
                       Backtest
                     </Link>

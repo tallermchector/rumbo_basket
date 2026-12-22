@@ -1,54 +1,69 @@
+import { sql } from "drizzle-orm";
 import {
   pgTable,
+  pgPolicy,
   text,
   integer,
+  bigint,
   doublePrecision,
   boolean,
   timestamp,
   jsonb,
-  serial,
+  index,
   uniqueIndex,
+  check,
 } from "drizzle-orm/pg-core";
 
-export const games = pgTable("games", {
-  id: text("id").primaryKey(),
-  fecha: text("fecha").notNull(),
-  seasonSortKey: integer("season_sort_key").notNull(),
-  fase: text("fase").notNull().default("Clasificatorio LUB 26/27"),
-  sede: text("sede").notNull().default(""),
-  homeTeam: text("home_team").notNull(),
-  homeCode: text("home_code").notNull().default(""),
-  homeScore: integer("home_score").notNull().default(0),
-  awayTeam: text("away_team").notNull(),
-  awayCode: text("away_code").notNull().default(""),
-  awayScore: integer("away_score").notNull().default(0),
-  homeCoach: text("home_coach").notNull().default(""),
-  awayCoach: text("away_coach").notNull().default(""),
-  q1Home: integer("q1_home").notNull().default(0),
-  q2Home: integer("q2_home").notNull().default(0),
-  q3Home: integer("q3_home").notNull().default(0),
-  q4Home: integer("q4_home").notNull().default(0),
-  otHome: integer("ot_home").notNull().default(0),
-  q1Away: integer("q1_away").notNull().default(0),
-  q2Away: integer("q2_away").notNull().default(0),
-  q3Away: integer("q3_away").notNull().default(0),
-  q4Away: integer("q4_away").notNull().default(0),
-  otAway: integer("ot_away").notNull().default(0),
-  isOt: boolean("is_ot").notNull().default(false),
-  leadChanges: integer("lead_changes").notNull().default(0),
-  ties: integer("ties").notNull().default(0),
-  referee1: text("referee_1").notNull().default(""),
-  referee2: text("referee_2").notNull().default(""),
-  referee3: text("referee_3").notNull().default(""),
-  sourceUrl: text("source_url").notNull().default(""),
-  rawJson: jsonb("raw_json"),
-  syncedAt: timestamp("synced_at").defaultNow().notNull(),
-});
+export const games = pgTable(
+  "games",
+  {
+    id: text("id").primaryKey(),
+    fecha: text("fecha").notNull(),
+    seasonSortKey: integer("season_sort_key").notNull(),
+    fase: text("fase").notNull().default("Clasificatorio LUB 26/27"),
+    sede: text("sede").notNull().default(""),
+    homeTeam: text("home_team").notNull(),
+    homeCode: text("home_code").notNull().default(""),
+    homeScore: integer("home_score").notNull().default(0),
+    awayTeam: text("away_team").notNull(),
+    awayCode: text("away_code").notNull().default(""),
+    awayScore: integer("away_score").notNull().default(0),
+    homeCoach: text("home_coach").notNull().default(""),
+    awayCoach: text("away_coach").notNull().default(""),
+    q1Home: integer("q1_home").notNull().default(0),
+    q2Home: integer("q2_home").notNull().default(0),
+    q3Home: integer("q3_home").notNull().default(0),
+    q4Home: integer("q4_home").notNull().default(0),
+    otHome: integer("ot_home").notNull().default(0),
+    q1Away: integer("q1_away").notNull().default(0),
+    q2Away: integer("q2_away").notNull().default(0),
+    q3Away: integer("q3_away").notNull().default(0),
+    q4Away: integer("q4_away").notNull().default(0),
+    otAway: integer("ot_away").notNull().default(0),
+    isOt: boolean("is_ot").notNull().default(false),
+    leadChanges: integer("lead_changes").notNull().default(0),
+    ties: integer("ties").notNull().default(0),
+    referee1: text("referee_1").notNull().default(""),
+    referee2: text("referee_2").notNull().default(""),
+    referee3: text("referee_3").notNull().default(""),
+    sourceUrl: text("source_url").notNull().default(""),
+    rawJson: jsonb("raw_json"),
+    syncedAt: timestamp("synced_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("games_season_sort_idx").on(t.seasonSortKey),
+    pgPolicy("games_public_read", {
+      for: "select",
+      to: ["anon", "authenticated"],
+      using: sql`true`,
+    }),
+  ]
+).enableRLS();
 
 export const teamGameStats = pgTable(
   "team_game_stats",
   {
-    id: serial("id").primaryKey(),
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
     gameId: text("game_id")
       .notNull()
       .references(() => games.id, { onDelete: "cascade" }),
@@ -99,13 +114,21 @@ export const teamGameStats = pgTable(
     netRtg: doublePrecision("net_rtg").notNull(),
     eff: doublePrecision("eff").notNull(),
   },
-  (t) => [uniqueIndex("team_game_stats_game_team_idx").on(t.gameId, t.team)]
-);
+  (t) => [
+    uniqueIndex("team_game_stats_game_team_idx").on(t.gameId, t.team),
+    index("team_game_stats_team_idx").on(t.team),
+    pgPolicy("team_game_stats_public_read", {
+      for: "select",
+      to: ["anon", "authenticated"],
+      using: sql`true`,
+    }),
+  ]
+).enableRLS();
 
 export const playerGameStats = pgTable(
   "player_game_stats",
   {
-    id: serial("id").primaryKey(),
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
     gameId: text("game_id")
       .notNull()
       .references(() => games.id, { onDelete: "cascade" }),
@@ -141,13 +164,21 @@ export const playerGameStats = pgTable(
     efgPct: doublePrecision("efg_pct").notNull(),
     tsPct: doublePrecision("ts_pct").notNull(),
   },
-  (t) => [uniqueIndex("player_game_stats_unique_idx").on(t.gameId, t.team, t.playerName)]
-);
+  (t) => [
+    uniqueIndex("player_game_stats_unique_idx").on(t.gameId, t.team, t.playerName),
+    index("player_game_stats_team_player_idx").on(t.team, t.playerName),
+    pgPolicy("player_game_stats_public_read", {
+      for: "select",
+      to: ["anon", "authenticated"],
+      using: sql`true`,
+    }),
+  ]
+).enableRLS();
 
 export const shots = pgTable(
   "shots",
   {
-    id: serial("id").primaryKey(),
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
     gameId: text("game_id")
       .notNull()
       .references(() => games.id, { onDelete: "cascade" }),
@@ -170,13 +201,25 @@ export const shots = pgTable(
     isAssisted: boolean("is_assisted").notNull().default(false),
     isGarbageTime: boolean("is_garbage_time").notNull().default(false),
   },
-  (t) => [uniqueIndex("shots_game_action_idx").on(t.gameId, t.actionNumber, t.team)]
-);
+  (t) => [
+    uniqueIndex("shots_game_action_idx").on(t.gameId, t.actionNumber, t.team),
+    index("shots_team_zone_idx").on(t.team, t.zone),
+    index("shots_defender_zone_idx").on(t.defenderTeam, t.zone),
+    index("shots_player_idx").on(t.team, t.playerFull),
+    check("shots_shot_type_check", sql`${t.shotType} in ('2pt', '3pt')`),
+    check("shots_shot_points_check", sql`${t.shotPoints} in (0, 2, 3)`),
+    pgPolicy("shots_public_read", {
+      for: "select",
+      to: ["anon", "authenticated"],
+      using: sql`true`,
+    }),
+  ]
+).enableRLS();
 
 export const pbpEvents = pgTable(
   "pbp_events",
   {
-    id: serial("id").primaryKey(),
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
     gameId: text("game_id")
       .notNull()
       .references(() => games.id, { onDelete: "cascade" }),
@@ -198,22 +241,48 @@ export const pbpEvents = pgTable(
     isGarbageTime: boolean("is_garbage_time").notNull().default(false),
     isClutch: boolean("is_clutch").notNull().default(false),
   },
-  (t) => [uniqueIndex("pbp_events_game_action_idx").on(t.gameId, t.actionNumber)]
-);
+  (t) => [
+    uniqueIndex("pbp_events_game_action_idx").on(t.gameId, t.actionNumber),
+    index("pbp_events_game_period_idx").on(t.gameId, t.period),
+    pgPolicy("pbp_events_public_read", {
+      for: "select",
+      to: ["anon", "authenticated"],
+      using: sql`true`,
+    }),
+  ]
+).enableRLS();
 
-export const teamSanctions = pgTable("team_sanctions", {
-  team: text("team").primaryKey(),
-  pointsDelta: integer("points_delta").notNull(),
-  reason: text("reason").notNull().default("Sanción administrativa FUBB LUB 26/27"),
-  updatedAt: timestamp("updated_at").defaultNow().notNull(),
-});
+export const teamSanctions = pgTable(
+  "team_sanctions",
+  {
+    team: text("team").primaryKey(),
+    pointsDelta: integer("points_delta").notNull(),
+    reason: text("reason").notNull().default("Sanción administrativa FUBB LUB 26/27"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  () => [
+    pgPolicy("team_sanctions_public_read", {
+      for: "select",
+      to: ["anon", "authenticated"],
+      using: sql`true`,
+    }),
+  ]
+).enableRLS();
 
-export const syncLogs = pgTable("sync_logs", {
-  id: serial("id").primaryKey(),
-  source: text("source").notNull(), // "fiba_game" | "fiba_competition" | "csv_seed"
-  target: text("target").notNull().default(""),
-  status: text("status").notNull(), // "ok" | "error"
-  gamesProcessed: integer("games_processed").notNull().default(0),
-  message: text("message").notNull().default(""),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});
+export const syncLogs = pgTable(
+  "sync_logs",
+  {
+    id: bigint("id", { mode: "number" }).generatedAlwaysAsIdentity().primaryKey(),
+    source: text("source").notNull(), // "fiba_game" | "fiba_competition" | "csv_seed"
+    target: text("target").notNull().default(""),
+    status: text("status").notNull(), // "ok" | "error"
+    gamesProcessed: integer("games_processed").notNull().default(0),
+    message: text("message").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    index("sync_logs_created_at_idx").on(t.createdAt),
+    check("sync_logs_source_check", sql`${t.source} in ('fiba_game', 'fiba_competition', 'csv_seed')`),
+    check("sync_logs_status_check", sql`${t.status} in ('ok', 'error')`),
+  ]
+).enableRLS();
