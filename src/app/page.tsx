@@ -12,30 +12,30 @@ export default function HomePage() {
   return (
     <div className="space-y-8">
       {/* Masthead editorial */}
-      <section className="stagger-1 border-b-2 border-slate-900 pb-5">
+      <section className="stagger-1 border-b-2 border-slate-900 pb-4 sm:pb-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0EA5E9]">
-              Rumbo Basket · Scouting Oficial LUB 26/27
+          <div className="min-w-0">
+            <p className="mb-1 text-xs font-semibold text-[#0F3578]">
+              Liga Uruguaya de Básquetbol 2026/2027
             </p>
-            <h1 className="font-display text-4xl font-extrabold leading-[0.98] tracking-tight text-slate-900 sm:text-5xl">
-              Tablero General LUB 2026/2027
+            <h1 className="font-display text-3xl font-extrabold leading-[0.98] tracking-tight text-slate-900 sm:text-5xl">
+              Tablero General LUB
             </h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-[15px]">
-              {partidos.length} partidos finalizados procesados desde FIBA LiveStats. Elegí cualquier
-              club para abrir su ficha de scouting o explorá las 5 zonas de tiro de la liga.
+              {partidos.length} partidos finalizados desde FIBA LiveStats. Elegí cualquier
+              club para abrir su scouting o explorá las 5 zonas de tiro de la liga.
             </p>
           </div>
-          <div className="flex shrink-0 items-center gap-4 border-t border-slate-200 pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+          <div className="flex shrink-0 items-center gap-5 border-t border-slate-200 pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
             <div>
-              <div className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900">
+              <div className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900 sm:text-3xl">
                 {partidos.length}
               </div>
               <div className="mt-0.5 text-[11px] text-slate-500">Partidos</div>
             </div>
-            <div className="h-7 w-px bg-slate-200" aria-hidden="true" />
+            <div className="h-8 w-px bg-slate-200" aria-hidden="true" />
             <div>
-              <div className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900">
+              <div className="font-display text-2xl font-extrabold leading-none tabular-nums text-slate-900 sm:text-3xl">
                 {teams.length}
               </div>
               <div className="mt-0.5 text-[11px] text-slate-500">Equipos</div>

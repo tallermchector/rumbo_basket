@@ -182,11 +182,16 @@ export default async function TeamPage({
         />
       </section>
 
-      <section className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <section
+        tabIndex={0}
+        role="region"
+        aria-label="Splits contextuales del equipo"
+        className="overflow-x-auto rounded-xl border border-slate-200 bg-white"
+      >
         <div className="border-b border-slate-200 px-4 py-2.5 text-sm font-bold">
           Splits Contextuales (ponderados) · Temporada vs L5 vs V/D vs Local/Visita vs Top/Bottom
         </div>
-        <table className="w-full border-collapse text-sm">
+        <table className="w-full min-w-[540px] border-collapse text-sm">
           <thead className="bg-slate-50">
             <tr>
               <th className="border-b border-slate-300 px-4 py-2 text-left font-mono text-xs text-slate-600">Split</th>
@@ -320,14 +325,19 @@ export default async function TeamPage({
       </section>
 
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white lg:col-span-2">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Rotación principal del equipo"
+          className="overflow-x-auto rounded-xl border border-slate-200 bg-white lg:col-span-2"
+        >
           <div className="border-b border-slate-200 px-4 py-2.5 text-sm font-bold">
             Rotación principal (clic para ficha individual)
           </div>
-          <table className="w-full border-collapse text-sm">
+          <table className="w-full min-w-[540px] border-collapse text-sm">
             <thead className="bg-slate-50">
               <tr>
-                <th className="border-b border-slate-300 px-3 py-2 text-left font-mono text-xs text-slate-600">Jugador</th>
+                <th className="sticky-col-shadow sticky left-0 z-10 border-b border-slate-300 bg-slate-50 px-3 py-2 text-left font-mono text-xs text-slate-600">Jugador</th>
                 <th className="border-b border-slate-300 px-2 py-2 text-right font-mono text-xs text-slate-600">PJ</th>
                 <th className="border-b border-slate-300 px-2 py-2 text-right font-mono text-xs text-slate-600">MIN</th>
                 <th className="border-b border-slate-300 px-2 py-2 text-right font-mono text-xs text-slate-600">PTS</th>
@@ -339,18 +349,20 @@ export default async function TeamPage({
             </thead>
             <tbody>
               {roster.map((p) => (
-                <tr key={p.slug} className="border-b border-slate-100 hover:bg-slate-50">
-                  <td className="px-3 py-2">
+                <tr key={p.slug} className="group border-b border-slate-100 hover:bg-slate-50">
+                  <td className="sticky-col-shadow sticky left-0 bg-white px-3 py-2 group-hover:bg-slate-50">
                     <div className="flex items-center gap-2">
                       {p.photoUrl ? (
                         <img
                           src={p.photoUrl}
                           alt={p.jugador}
+                          width={28}
+                          height={28}
                           loading="lazy"
                           className="h-7 w-7 shrink-0 rounded-full border border-slate-200 bg-slate-100 object-cover object-top"
                         />
                       ) : (
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-mono text-[10px] font-bold text-slate-500">
+                        <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 font-mono text-[10px] font-bold text-slate-500">
                           {p.jugador
                             .split(/\s+/)
                             .filter(Boolean)
@@ -363,7 +375,7 @@ export default async function TeamPage({
                         <span className="mr-1.5 font-mono text-xs text-slate-400">#{p.camiseta}</span>
                         <Link
                           href={`/jugadores/${s.slug}/${p.slug}`}
-                          className="font-semibold text-[#0F3578] hover:underline"
+                          className="font-semibold text-[#0F3578] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] rounded"
                         >
                           {p.jugador}
                         </Link>
@@ -371,20 +383,25 @@ export default async function TeamPage({
                       </div>
                     </div>
                   </td>
-                  <td className="px-2 py-2 text-right font-mono">{p.pj}</td>
-                  <td className="px-2 py-2 text-right font-mono">{p.min.toFixed(1)}</td>
-                  <td className="px-2 py-2 text-right font-mono font-semibold">{p.pts.toFixed(1)}</td>
-                  <td className="px-2 py-2 text-right font-mono">{p.reb.toFixed(1)}</td>
-                  <td className="px-2 py-2 text-right font-mono">{p.ast.toFixed(1)}</td>
-                  <td className="px-2 py-2 text-right font-mono">{p.ts.toFixed(1)}%</td>
-                  <td className="px-2 py-2 text-right font-mono font-semibold">{p.eff.toFixed(1)}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono tabular-nums">{p.pj}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono tabular-nums">{p.min.toFixed(1)}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono font-semibold tabular-nums">{p.pts.toFixed(1)}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono tabular-nums">{p.reb.toFixed(1)}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono tabular-nums">{p.ast.toFixed(1)}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono tabular-nums">{p.ts.toFixed(1)}%</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono font-semibold tabular-nums">{p.eff.toFixed(1)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Top duplas de asistencia"
+          className="overflow-x-auto rounded-xl border border-slate-200 bg-white"
+        >
           <div className="border-b border-slate-200 px-4 py-2.5 text-sm font-bold">
             Top duplas (Asistente → Anotador)
           </div>
@@ -402,8 +419,8 @@ export default async function TeamPage({
                   <td className="px-3 py-2 text-xs">
                     {a.Asistente} → <strong>{a.Anotador}</strong>
                   </td>
-                  <td className="px-2 py-2 text-right font-mono font-semibold">{a.Asistencias}</td>
-                  <td className="px-2 py-2 text-right font-mono text-xs text-slate-500">
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono font-semibold tabular-nums">{a.Asistencias}</td>
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono text-xs tabular-nums text-slate-500">
                     {a["2PT"]}/{a["3PT"]}
                   </td>
                 </tr>

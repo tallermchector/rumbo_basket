@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { isDatabaseConfigured } from "@/db";
 import { syncGameToPostgres } from "@/lib/fiba/sync";
 import { clearAdvancedCache } from "@/lib/data/advanced";
+import { getAuthenticatedAdmin } from "@/lib/supabase/server";
 
 const bodySchema = z.object({
   gameId: z.string().regex(/^\d{5,9}$/, "ID de partido inválido"),
@@ -12,6 +13,13 @@ const bodySchema = z.object({
 });
 
 export async function POST(request: Request) {
+  const auth = await getAuthenticatedAdmin();
+  if (!auth.configured) {
+    return NextResponse.json({ error: "Supabase Auth no está configurado." }, { status: 503 });
+  }
+  if (!auth.user) {
+    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+  }
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
       { error: "DATABASE_URL no está configurada para sincronizar hacia PostgreSQL." },

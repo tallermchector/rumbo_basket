@@ -79,17 +79,17 @@ export function DashboardGrid({ teams }: { teams: TeamSummary[] }) {
       className="flex h-full flex-col justify-between rounded-xl border border-[#DCE2EA] bg-white p-4 sm:p-5"
     >
       {/* Líder global en NetRtg */}
-      <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-slate-900 pb-3.5">
-        <div className="flex items-center gap-3">
+      <div className="flex items-end justify-between gap-3 border-b-2 border-slate-900 pb-3.5">
+        <div className="flex min-w-0 items-center gap-3">
           <TeamLogo team={leader.equipo} slug={leader.slug} size="lg" priority />
-          <div>
+          <div className="min-w-0">
             <p className="text-xs font-medium text-slate-500">
               Líder de eficiencia neta
             </p>
-            <div className="mt-0.5 flex items-baseline gap-2.5">
+            <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <Link
                 href={`/equipos/${leader.slug}`}
-                className="font-display text-3xl font-extrabold leading-none tracking-tight text-slate-900 transition-colors duration-150 hover:text-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] rounded"
+                className="truncate rounded font-display text-2xl font-extrabold leading-none tracking-tight text-slate-900 transition-colors duration-150 hover:text-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] sm:text-3xl"
               >
                 {leader.equipo}
               </Link>
@@ -99,9 +99,9 @@ export function DashboardGrid({ teams }: { teams: TeamSummary[] }) {
             </div>
           </div>
         </div>
-        <div className="text-right">
+        <div className="shrink-0 text-right">
           <div
-            className={`font-display text-3xl font-extrabold leading-none tabular-nums ${
+            className={`font-display text-2xl font-extrabold leading-none tabular-nums sm:text-3xl ${
               leader.netRtg >= 0 ? "text-[#0F3578]" : "text-[#B91C1C]"
             }`}
           >

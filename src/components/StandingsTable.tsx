@@ -95,34 +95,45 @@ export function StandingsTable({ teams }: { teams: TeamSummary[] }) {
           />
           <input
             id="filter-team"
+            name="filter-team"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filtrar equipo…"
             autoComplete="off"
-            className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pl-8 pr-8 text-xs text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus:border-[#0F3578] focus:outline-none focus:ring-2 focus:ring-[#0F3578]/20"
+            className="w-full rounded-lg border border-slate-200 bg-white py-2 pl-8 pr-9 text-sm text-slate-900 placeholder:text-slate-400 transition-colors duration-150 focus-visible:border-[#0F3578] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]/25 sm:py-1.5 sm:text-xs"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Limpiar filtro"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
-        <span className="font-mono text-[11px] tabular-nums text-slate-500" aria-live="polite">
-          {filteredAndSorted.length} de {teams.length} equipos
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="text-[11px] text-slate-500 lg:hidden">
+            Deslizá la tabla para ver más métricas
+          </span>
+          <span className="font-mono text-[11px] tabular-nums text-slate-500" aria-live="polite">
+            {filteredAndSorted.length} de {teams.length} equipos
+          </span>
+        </div>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-[#DCE2EA] bg-white">
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Tabla de posiciones y eficiencia LUB"
+        className="overflow-x-auto rounded-xl border border-[#DCE2EA] bg-white"
+      >
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
-              <th className="sticky left-0 top-0 z-20 border-b-2 border-slate-900 bg-slate-50/95 px-3 py-2.5 text-left font-mono text-xs font-semibold text-slate-600 backdrop-blur-sm">
+              <th className="sticky-col-shadow sticky left-0 top-0 z-20 border-b-2 border-slate-900 bg-slate-50/95 px-2.5 py-2.5 text-left font-mono text-xs font-semibold text-slate-600 backdrop-blur-sm sm:px-3">
                 Equipo
               </th>
               <th className="sticky top-0 z-10 border-b-2 border-slate-900 bg-slate-50/95 px-2 py-2.5 text-center font-mono text-xs font-semibold text-slate-600 backdrop-blur-sm">
@@ -150,20 +161,20 @@ export function StandingsTable({ teams }: { teams: TeamSummary[] }) {
                   key={t.equipo}
                   className="group border-b border-slate-100 transition-colors duration-150 even:bg-slate-50/50 hover:bg-[#EBF1FB]/55"
                 >
-                  <td className="sticky left-0 z-10 whitespace-nowrap bg-white px-3 py-2.5 transition-colors duration-150 group-even:bg-slate-50 group-hover:bg-[#EBF1FB]/80">
-                    <div className="flex items-center gap-2">
+                  <td className="sticky-col-shadow sticky left-0 z-10 whitespace-nowrap bg-white px-2.5 py-2.5 transition-colors duration-150 group-even:bg-slate-50 group-hover:bg-[#EBF1FB]/80 sm:px-3">
+                    <div className="flex items-center gap-1.5 sm:gap-2">
                       <span className="inline-block w-4 shrink-0 text-right font-mono text-xs tabular-nums text-slate-400">
                         {idx + 1}
                       </span>
                       <TeamLogo team={t.equipo} slug={t.slug} size="sm" />
                       <Link
                         href={`/equipos/${t.slug}`}
-                        className="rounded font-semibold text-slate-900 transition-colors duration-150 hover:text-[#0F3578] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578]"
+                        className="rounded py-0.5 text-xs font-semibold text-slate-900 transition-colors duration-150 hover:text-[#0F3578] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] sm:text-sm"
                       >
                         {t.equipo}
                       </Link>
                       {t.sancion !== 0 && (
-                        <span className="rounded border border-red-100 bg-red-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#B91C1C]">
+                        <span className="rounded border border-red-100 bg-red-50 px-1 py-0.5 font-mono text-[10px] font-semibold text-[#B91C1C] sm:px-1.5 sm:text-[11px]">
                           {t.sancion}
                         </span>
                       )}

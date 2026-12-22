@@ -8,6 +8,14 @@ const SIZE_CLASSES = {
   xl: "h-14 w-14 text-sm",
 } as const;
 
+const SIZE_PX = {
+  xs: 16,
+  sm: 20,
+  md: 28,
+  lg: 40,
+  xl: 56,
+} as const;
+
 export function TeamLogo({
   team,
   slug,
@@ -23,12 +31,15 @@ export function TeamLogo({
 }) {
   const src = getTeamLogoUrl(slug || team);
   const sizeCls = SIZE_CLASSES[size];
+  const px = SIZE_PX[size];
 
   if (src) {
     return (
       <img
         src={src}
         alt={`Escudo ${team}`}
+        width={px}
+        height={px}
         loading={priority ? "eager" : "lazy"}
         className={`${sizeCls} shrink-0 object-contain ${className}`}
       />

@@ -290,7 +290,7 @@ export function DashboardCourtBenchmark({ zonas }: { zonas: ZonaLigaBenchmarkRow
                   onMouseEnter={() => setSelectedZone(z.Zona)}
                   onFocus={() => setSelectedZone(z.Zona)}
                   aria-pressed={isSelected}
-                  className={`w-full rounded-md px-2.5 py-2 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] ${
+                  className={`w-full min-h-[44px] rounded-md px-2.5 py-2 text-left transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3578] ${
                     isSelected ? "bg-[#EBF1FB]" : "hover:bg-slate-50"
                   }`}
                 >
