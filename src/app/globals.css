@@ -1,46 +1,43 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-display), system-ui, sans-serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-display), "Poppins", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Poppins", system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
+/* Superficies e inks (Mesa Editorial - alto contraste) */
 :root {
-  /* Superficies e inks (Mesa Técnica Editorial - alto contraste) */
-  --bg-page: #f3f5f8;
-  --bg-sheet: #ffffff;
-  --bg-subtle: #f8fafc;
-  --paper: #ffffff;
-  --surface: #f8fafc;
-  --ink: #0f172a;
+  /* Palette inspirada en Federación Uruguaya de Basketball */
+  --bg-page: #F4F4F4;
+  --bg-sheet: #FFFFFF;
+  --bg-subtle: #F8F8F8;
+  --paper: #FFFFFF;
+  --surface: #F8F8F8;
+  --ink: #0F172A;
   --ink-2: #334155;
   --ink2: #334155;
-  --mute: #64748b;
-  --hair: #dce2ea;
+  --mute: #64748B;
+  --hair: #DCE2EA;
 
-  /* Identidad táctica */
-  --accent: #0f3578;
-  --accent-soft: #ebf1fb;
-  --rival: #b91c1c;
-  --accent-2: #b91c1c;
-  --rival-soft: #fef2f2;
+  /* Identidad táctica - colores FUBB adaptados */
+  --accent: #0F3578;
+  --accent-soft: #EBF1FB;
+  --rival: #B91C1C;
+  --accent-2: #1E73BE;
+  --rival-soft: #F2E8E8;
 
   /* Escala divergente de percentiles 0–99 (daltonismo-segura) */
-  --pct-elite: #0f766e;
-  --pct-elite-bg: #ccfbf1;
-  --pct-good: #0369a1;
-  --pct-good-bg: #e0f2fe;
-  --pct-mid: #64748b;
-  --pct-mid-bg: #f1f5f9;
-  --pct-low: #b45309;
-  --pct-low-bg: #fef3c7;
-  --pct-poor: #b91c1c;
-  --pct-poor-bg: #fee2e2;
-
-  /* Touch targets adaptativos (WCAG 2.5.8 / 2.5.5) */
-  --target-size: 24px;
-  --header-height: 3.75rem;
+  --pct-elite: #0F766E;
+  --pct-elite-bg: #CCFBF1;
+  --pct-good: #0369A1;
+  --pct-good-bg: #E0F2FE;
+  --pct-mid: #64748B;
+  --pct-mid-bg: #F1F5F9;
+  --pct-low: #B45309;
+  --pct-low-bg: #FEF3C7;
+  --pct-poor: #B91C1C;
+  --pct-poor-bg: #FEE2E2;
 
   /* Tokens de motion (compositor-friendly) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -50,179 +47,90 @@
   --duration-exit: 150ms;
   --duration-enter: 210ms;
   --duration-move: 320ms;
+
+  /* Colores característicos de la Federación Uruguaya de Basketball (adaptados) */
+  --fubb-dark-navy: #002744;
+  --fubb-medium-blue: #1E73BE;
+  --fubb-light-blue: #D97757;
+  --fubb-white: #FFFFFF;
+  --fubb-dark-grey: #000000;
+  --fubb-medium-grey: #666666;
 }
 
-@media (pointer: coarse) {
-  :root {
-    --target-size: 44px;
-  }
+/* === PATRONES FUBB: Contenedor de matchcast === */
+.iframe-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--global-border-radius);
+  background-color: var(--fubb-white);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
-html {
-  touch-action: manipulation;
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px) + 0.75rem);
-}
-
-@media (pointer: fine) {
-  html {
-    overscroll-behavior: none;
-  }
-}
-
-body {
-  background: var(--bg-page);
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: break-word;
-  -webkit-tap-highlight-color: rgba(15, 53, 120, 0.12);
-}
-
-h1,
-h2,
-h3 {
-  text-wrap: balance;
-}
-
-p,
-li {
-  text-wrap: pretty;
-}
-
-:where(a, code) {
-  overflow-wrap: anywhere;
-}
-
-/* Mínimos táctiles accesibles en dispositivos táctiles sin inflar escritorio */
-@media (pointer: coarse) {
-  :where(button, select, input[type="search"], input[type="text"], input[type="email"], input[type="password"], input[type="number"], nav a) {
-    min-block-size: var(--target-size);
-  }
-}
-
-/* Safe areas para notches y barras de sistema */
-.safe-top-pad {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-.safe-x-pad {
-  padding-left: max(1rem, env(safe-area-inset-left, 0px));
-  padding-right: max(1rem, env(safe-area-inset-right, 0px));
-}
-
-@media (min-width: 640px) {
-  .safe-x-pad {
-    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
-    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
-  }
-}
-
-.safe-bottom-pad {
-  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
-}
-
-/* Sombra sutil para columna fija al hacer scroll horizontal en tablas */
-.sticky-col-shadow {
-  box-shadow: 1px 0 0 #e2e8f0;
-}
-
-/* Scrollbar discreta en tiras horizontales móviles (tabs) */
-.no-scrollbar {
-  scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Drawer de navegación móvil nativo (<dialog>) */
-.nav-drawer {
-  inset: 0;
+.matchcast-iframe {
+  display: block;
   width: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
+  min-height: 2200px;
   border: 0;
-  background: transparent;
-  overflow: visible;
+  background-color: var(--fubb-white);
 }
 
-.nav-drawer::backdrop {
-  background: rgba(11, 31, 58, 0.45);
-  backdrop-filter: blur(2px);
+.iframe-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background-color: var(--fubb-white);
+  color: var(--fubb-medium-blue);
+  font-weight: 500;
+  text-align: center;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.nav-drawer-panel {
-  position: fixed;
-  inset-block: 0;
-  inset-inline-end: 0;
-  width: min(20rem, 84dvw);
-  height: 100svh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: #ffffff;
-  box-shadow: -8px 0 28px rgba(15, 23, 42, 0.14);
-  padding-top: max(1rem, env(safe-area-inset-top, 0px));
-  padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
-  padding-right: max(1rem, env(safe-area-inset-right, 0px));
-  padding-left: 1rem;
-  transform: translateX(0);
-  transition: transform 220ms var(--ease-drawer);
+.iframe-loader::before {
+  content: "";
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--ticker_background_color);
+  border-top-color: var(--fubb-medium-blue);
+  border-radius: 50%;
+  animation: fubb-spin 0.8s linear infinite;
 }
 
-@starting-style {
-  .nav-drawer[open] .nav-drawer-panel {
-    transform: translateX(100%);
-  }
-  .nav-drawer[open]::backdrop {
-    opacity: 0;
-  }
+.iframe-container.is-loaded .iframe-loader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-.nav-drawer::backdrop {
-  transition: opacity 200ms ease;
+@keyframes fubb-spin {
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-drawer-panel,
-  .nav-drawer::backdrop {
-    transition: none;
-  }
+  .iframe-loader::before { animation: none; }
 }
 
-/* Indicador de página activa accesible (no depende solo del color) */
-.nav-link-active {
-  background-color: #ebf1fb;
-  color: #0f3578;
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 #0f3578;
+@media (max-width: 767.98px) {
+  .matchcast-iframe { min-height: 1800px; }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+/* === PATRONES FUBB: Tarjetas y cards === */
+.card {
+  border-radius: var(--global-border-radius);
+  background-color: var(--fubb-white);
+  border: 1px solid var(--ticker_background_color);
 }
 
-/* Select nativo consistente */
-select {
-  background-color: #ffffff;
-  color: #0f172a;
+.card:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* Feedback táctil inmediato en botones y CTAs */
-.btn-press {
-  transition:
-    transform var(--duration-press) var(--ease-out),
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
-}
-
-.btn-press:active {
-  transform: scale(0.97);
-}
-
-/* Elevación sutil solo en dispositivos con puntero fino */
+/* States de tarjetas hover */
 .hover-card {
   transition:
     border-color 180ms ease,
@@ -231,212 +139,190 @@ select {
 
 @media (hover: hover) and (pointer: fine) {
   .hover-card:hover {
-    border-color: #c7d2e0;
+    border-color: var(--fubb-medium-grey);
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
   }
 }
 
-/* Barras de datos aceleradas por compositor (scaleX) */
-.bar-scale {
-  transition: transform var(--duration-move) var(--ease-out);
+/* === PATRONES FUBB: Pills/Tabs === */
+.nav-pills .nav-link {
+  border-radius: var(--global-border-radius);
+  font-size: var(--font-size-2);
+  background-color: var(--accent-soft);
+  color: var(--accent);
 }
 
-/* Zonas interactivas en cancha FIBA */
-.court-zone {
-  transition:
-    fill 160ms var(--ease-out),
-    fill-opacity 160ms var(--ease-out),
-    stroke 160ms var(--ease-out),
-    stroke-width 160ms var(--ease-out),
-    opacity 160ms var(--ease-out);
+.nav-pills .nav-link.active {
+  background-color: var(--fubb-dark-navy);
+  color: var(--fubb-white);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .court-zone:hover {
-    filter: brightness(0.96);
-  }
+.section-pills .nav-link {
+  border-radius: var(--global-border-radius);
+  font-size: var(--font-size-2);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  margin: 0 4px;
 }
 
-/* Marcadores de tiro (convertidos y errados) en ShotChartFiba */
-.shot-marker {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    transform var(--duration-press) var(--ease-out),
-    opacity 160ms var(--ease-out);
+.section-pills .nav-link.active {
+  background-color: var(--fubb-dark-navy);
+  color: var(--fubb-white);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .shot-marker:hover {
-    transform: scale(1.42);
-  }
+/* === PATRONES FUBB: Headers de página === */
+.page-header {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--ticker_background_color);
 }
 
-.shot-marker[data-active="true"] {
-  transform: scale(1.55);
+.page-header h1 {
+  color: var(--fubb-dark-navy);
+  font-family: var(--font-display), "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  margin: 0;
 }
 
-/* Tarjeta/tooltip de lectura en cancha */
-@keyframes court-tip-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+/* === PATRONES FUBB: Títulos secundarios === */
+.page h2 {
+  color: var(--fubb-dark-navy);
+  font-family: var(--font-display), "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: italic;
+  text-transform: uppercase;
 }
 
-.court-tooltip {
-  animation: court-tip-in 160ms var(--ease-out) both;
+/* === PATRONES FUBB: Footer styles === */
+footer {
+  color: var(--sub-footer-color);
+  background-color: var(--fubb-dark-navy);
+  background-image: var(--sub-footer-bg);
 }
 
-/* Entrada sutil por ruta (compositor-friendly) */
-@keyframes page-enter {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+footer h3 {
+  color: var(--footer-header-color);
+  font-style: italic;
+  font-weight: bold;
+  font-size: var(--font-size-4);
 }
 
-.page-enter {
-  animation: page-enter var(--duration-enter) var(--ease-out) both;
+footer a {
+  color: var(--footer-color);
+  font-size: var(--font-size-2);
+  line-height: 28px;
 }
 
-/* Escalonado único para las bandas del tablero principal */
-@keyframes band-enter {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.plain-footer {
+  background-color: var(--sub-footer-bg-color);
+  color: var(--sub-footer-color);
 }
 
-.stagger-1 {
-  animation: band-enter var(--duration-enter) var(--ease-out) both;
-}
-.stagger-2 {
-  animation: band-enter var(--duration-enter) var(--ease-out) 45ms both;
-}
-.stagger-3 {
-  animation: band-enter var(--duration-enter) var(--ease-out) 90ms both;
+.plain-footer a:hover, a:active {
+  color: var(--sub-footer-hover-color);
 }
 
-/* Transiciones nativas React View Transitions */
-@keyframes vt-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+/* === PATRONES FUBB: Nav links estilo FUBB === */
+.nav-link-fubb {
+  color: var(--ink);
+  text-transform: uppercase;
+  font-family: var(--font-sans), "Poppins", sans-serif;
+  font-size: var(--menu-font-size);
+  position: relative;
 }
 
-::view-transition {
-  pointer-events: none;
+.nav-link-fubb::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--fubb-medium-blue);
+  transition: width 0.3s ease;
 }
 
-::view-transition-group(persistent-nav) {
-  animation: none;
-  z-index: 100;
+.nav-link-fubb:hover::after {
+  width: 100%;
 }
 
-::view-transition-old(persistent-nav) {
-  display: none;
+/* === PATRONES FUBB: Badges y etiquetas === */
+.badge-fubb {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: var(--font-size-1);
+  font-weight: 600;
+  text-transform: uppercase;
+  background-color: var(--accent-soft);
+  color: var(--accent);
 }
 
-::view-transition-new(persistent-nav) {
-  animation: none;
+/* === PATRONES FUBB: Badge rival === */
+.badge-rival {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: var(--font-size-1);
+  font-weight: 600;
+  text-transform: uppercase;
+  background-color: var(--rival-soft);
+  color: var(--rival);
 }
 
-/* Respeto estricto a prefers-reduced-motion */
+/* === PATRONES FUBB: Table styles === */
+.table-fubb {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-fubb th {
+  color: var(--fubb-dark-navy);
+  background-color: var(--accent-soft);
+  font-family: var(--font-mono), "Poppins", sans-serif;
+  font-size: var(--font-size-2);
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--ticker_background_color);
+}
+
+.table-fubb td {
+  color: var(--ink);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ticker_background_color);
+}
+
+.table-fubb tr:hover {
+  background-color: var(--accent-soft);
+}
+
+/* === PATRONES FUBB: Bar scales con colores FUBB === */
+.bar-scale.fubb-positive {
+  background-color: var(--fubb-medium-blue);
+}
+
+.bar-scale.fubb-negative {
+  background-color: var(--rival);
+}
+
+/* === PATRONES FUBB: Tooltips === */
+.tooltip-fubb {
+  border-radius: var(--global-border-radius);
+  background-color: var(--fubb-dark-navy);
+  color: var(--fubb-white);
+  font-size: var(--font-size-2);
+}
+
+/* Reduce motion for iframes */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .iframe-loader::before { animation: none; }
+  .bar-scale {
+    transition: none !important;
   }
-  .btn-press,
-  .hover-card,
-  .bar-scale,
-  .court-zone {
-    transition-duration: 0.01ms !important;
-  }
-  .shot-marker {
-    transition: opacity 120ms ease;
-  }
-  .shot-marker:hover,
-  .shot-marker[data-active="true"] {
-    transform: none;
-  }
-  .court-tooltip {
-    animation: vt-fade 120ms ease both;
-  }
-  .page-enter,
-  .stagger-1,
-  .stagger-2,
-  .stagger-3 {
-    animation-name: vt-fade;
-    animation-duration: 120ms;
-    animation-delay: 0ms;
-  }
-  .btn-press:active {
-    transform: none;
-  }
-  ::view-transition-old(*),
-  ::view-transition-new(*),
-  ::view-transition-group(*) {
-    animation-duration: 0s !important;
-    animation-delay: 0s !important;
-  }
-}
-
-/* Scroll region accesible: foco visible nítido */
-[role="region"][tabindex="0"]:focus-visible {
-  outline: 2px solid #0f3578;
-  outline-offset: 2px;
-}
-
-@media print {
-  @page {
-    size: A4 portrait;
-    margin: 8mm;
-  }
-  * {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-  header.site-header,
-  .no-print {
-    display: none !important;
-  }
-  body {
-    background: #ffffff !important;
-    padding: 0 !important;
-    font-size: 9pt;
-  }
-  main {
-    max-width: none !important;
-    padding: 0 !important;
-  }
-  h2,
-  h3 {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-  table,
-  tr,
-  figure,
-  .print-keep,
-  .kpi,
-  .tactical {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .hover-card {
+    transition: none !important;
   }
 }
