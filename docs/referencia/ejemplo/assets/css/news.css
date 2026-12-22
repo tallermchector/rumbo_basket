@@ -1,0 +1,298 @@
+/* Highlight news */
+.section-highlight-news {
+    font-family: "Roboto", sans-serif;
+}
+.section-highlight-news img.highlight-news-image {
+    width: 100%;
+    border-radius: var(--global-border-radius);
+}
+.section-highlight-news .card-hover-img {
+    border-radius: var(--global-border-radius);
+}
+.section-highlight-news .second-row {
+    min-height: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-img, .card-img-bottom {
+    border-bottom-right-radius: 0px;
+    border-bottom-left-radius: 0px;
+}
+.card-img, .card-img-top {
+    border-top-left-radius: var(--global-border-radius);
+    border-top-right-radius: var(--global-border-radius);
+}
+.highlight-news-container {
+    position: relative;
+}
+.highlight-news-container .card-img img {
+    aspect-ratio: var(--news-img-aspect-ratio);
+    width: 100%;
+}
+.highlight-news-container .card-img {
+    border-radius: var(--global-border-radius);
+}
+.highlight-news-category, .highlight-news-category:hover {
+    background-color: var(--news-card-category-bg-color);
+    border-radius: 10px;
+    font-size: var(--font-size-1);
+    text-transform: uppercase;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: var(--news-card-category-color);
+    margin-left: 5px;
+    margin-right: 5px;
+    align-items: center;
+    display: flex;
+    white-space: nowrap;
+}
+
+.highlight-news-container .card-hover-img {
+    background: linear-gradient(0deg,var(--news-card-gradient-color) 0%, #00000000 60%);
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.highlight-news-title-container {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    padding: 20px;
+    padding-bottom: 10px;
+    z-index:9;
+}
+
+.highlight-news-container .highlight-news-category-container {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    flex-wrap: wrap;
+}
+.highlight-news-title {
+    font-size: var(--font-size-4);
+    color: var(--news-card-color);
+}
+.second-row .highlight-news-title {
+    font-size: var(--font-size-3);
+}
+
+/* News */
+.news-card {
+    font-family: "Roboto", sans-serif;
+}
+.news-card .card-img {
+    position: relative;
+}
+.news-card .card-img img {
+    aspect-ratio: var(--news-img-aspect-ratio);
+    width: 100%;
+}
+.news-card .card-hover-img {
+    background: linear-gradient(0deg,var(--news-card-gradient-color) 0%, #00000000 60%);
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Page News List */
+.page-news .page-header {
+    height: var(--pages-header-height);
+    background-image: url('/geniuswebs/static/css/templates/basket/one/assets/imgs/page_header_default_bg.png'), var(--pages-header-bg);
+    background-position-x: right;
+    color: var(--pages-header-color);
+    background-color: var(--pages-header-bg-color);
+    background-repeat: no-repeat;
+}
+.page-news .page-header h1 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    text-transform: uppercase;
+    font-style: italic;
+    font-weight: bold;
+}
+.page-news h2 {
+    text-transform: uppercase;
+    font-style: italic;
+    font-weight: bold;
+}
+
+/*
+.page-news .more-news {
+    background: #FFFFFF;
+}
+*/
+
+.page-news .highlight-news-container .card-img img {
+    border-radius: var(--global-border-radius);
+}
+.page-news .highlight-news-container .card-hover-img {
+    border-radius: var(--global-border-radius);
+}
+
+/* Final New */
+.page-new .page-header {
+    height: 200px;
+    background-image: url('/geniuswebs/static/css/templates/basket/one/assets/imgs/page_header_default_bg.png');
+    background-position-x: right;
+    color: var(--page-news-header-color);
+    background-color: var(--page-news-header-bg-color);
+    background-repeat: no-repeat;
+}
+.page-new .new-title-container {
+    position: relative;
+}
+.page-new .new-title-container .new-date {
+    font-size: var(--font-size-2);
+    opacity: 0.6;
+}
+.page-new .new-title-container .new-title {
+    font-weight: bold;
+    font-style: italic;
+}
+.page-new .new-title-container .new-summary {
+    font-size: var(--font-size-2);
+    opacity: 0.6;
+}
+
+.page-new .new-body {
+    color: var(--page-news-body-color);
+    background-color: var(--page-news-body-bg-color);
+    position: relative;
+    top: -50px;
+    max-width: 920px;
+}
+
+.page-new .new-main-img {
+    width: 100%;
+}
+.page-new .page-header a {
+    color: var(--page-news-header-color);
+}
+.page-new .page-header a:hover {
+    color: var(--page-news-header-color);
+}
+.page-new .new-back {
+    font-size: var(--font-size-3);
+}
+
+.page-new .new-content img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+}
+
+.section-more-news .card {
+    border: none;
+
+}
+.page-new .new-content {
+    font-size: var(--font-size-3);
+}
+.page-new .new-content img {
+    width: 100% !important;
+}
+.page-new .new-content iframe {
+    width: 100%;
+}
+.page-new .new-content span {
+    text-wrap-mode: wrap !important;
+}
+/* Text pasted from WordPress can arrive as <pre class="wp-block-verse">: wrap it and use the body font instead of monospace */
+.page-new .new-content pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.news-card .card-text {
+    font-size: var(--font-size-3);
+    font-weight: 300;
+}
+.news-card .card-title {
+        font-size: var(--font-size-4);
+}
+/* Mobile */
+@media (max-width: 768px) {
+    /*
+    .highlight-news-container {
+        margin-bottom: 20px;
+    }
+
+     */
+    .page-new .page-header {
+        height: 100px;
+    }
+    .page-new .new-body {
+        color: var(--page-news-body-color);
+        background-color: var(--page-news-body-bg-color);
+        position: relative;
+        top: auto;
+    }
+    .page-new .new-body {
+        max-width: inherit;
+    }
+
+}
+
+@media (max-width: 1200px){
+
+    .highlight-news-title {
+        font-size: var(--font-size-3);
+    }
+
+}
+/* Rich content: images with caption/alignment and embeds from the CMS editor (cms/static/cms/js/editor.js) */
+.new-content::after { content: ""; display: table; clear: both; }
+.new-content figure { margin: 1.5rem 0; }
+.new-content figure.image { display: table; margin-left: auto; margin-right: auto; }
+.new-content figure.image img { display: block; }
+.new-content figure.image figcaption {
+    display: table-caption;
+    caption-side: bottom;
+    padding-top: .4rem;
+    font-size: .875em;
+    opacity: .75;
+}
+.page-new .new-content .align-left,
+.page-new .new-content img[style*="float: left"] { float: left; max-width: 50%; margin: .3rem 1.25rem 1rem 0; }
+.page-new .new-content .align-right,
+.page-new .new-content img[style*="float: right"] { float: right; max-width: 50%; margin: .3rem 0 1rem 1.25rem; }
+.page-new .new-content figure.align-left img,
+.page-new .new-content figure.align-right img { width: 100% !important; }
+.page-new .new-content img[style*="float"] { width: auto !important; }
+
+/* Images from the CMS editor (no width attribute, unlike the WordPress import): full text width
+   when not aligned, a side thumbnail when aligned left/right */
+.page-new .new-content figure.image:not(.align-left):not(.align-right) { display: block; }
+.page-new .new-content figure.image:not(.align-left):not(.align-right) figcaption { display: block; }
+.page-new .new-content figure.image:not(.align-left):not(.align-right) img,
+.page-new .new-content p > img:not([width]):not([style*="float"]) { width: 100%; height: auto; }
+.page-new .new-content figure.align-left,
+.page-new .new-content figure.align-right { max-width: 40%; }
+
+/* Legacy YouTube iframes (WordPress import) keep their ratio instead of a fixed height */
+.page-new .new-content iframe[src*="youtube.com/embed"] { height: auto; aspect-ratio: 16 / 9; }
+
+.new-content .gw-embed { max-width: 560px; margin: 1.75rem auto; clear: both; }
+.new-content .gw-embed iframe { display: block; width: 100%; border: 0; }
+.new-content .gw-embed--video { max-width: none; }
+.new-content .gw-embed--video iframe { height: auto; aspect-ratio: 16 / 9; }
+.new-content .gw-embed--vertical { max-width: 340px; }
+.new-content .gw-embed--vertical iframe { height: auto; aspect-ratio: 9 / 16; }
+.new-content .gw-embed--tiktok iframe { aspect-ratio: auto; height: 740px; }
+.new-content .gw-embed--audio iframe { border-radius: 12px; }
+.new-content .gw-embed .twitter-tweet,
+.new-content .gw-embed .instagram-media,
+.new-content .gw-embed .tiktok-embed { margin-left: auto !important; margin-right: auto !important; }
+
+@media (max-width: 575.98px) {
+    .page-new .new-content .align-left,
+    .page-new .new-content .align-right,
+    .page-new .new-content img[style*="float"] { float: none; max-width: 100%; margin: 1rem 0; }
+    .page-new .new-content figure.align-left,
+    .page-new .new-content figure.align-right { max-width: 100%; }
+}

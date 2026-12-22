@@ -1,0 +1,144 @@
+.page .page-header {
+    height: var(--pages-header-height);
+    background-image: url('/geniuswebs/static/css/templates/basket/one/assets/imgs/page_header_default_bg.png'), var(--pages-header-bg);
+    background-position-x: right;
+    color: var(--pages-header-color);
+    background-color: var(--pages-header-bg-color);
+    background-repeat: no-repeat;
+}
+.page .page-header h1 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+/*    text-transform: uppercase;*/
+    font-style: italic;
+    font-weight: bold;
+    font-size: var(--font-size-5);
+}
+.page h2 {
+    text-transform: uppercase;
+    font-style: italic;
+    font-weight: bold;
+}
+/*
+.page-leaders-widget .widget-header {
+    background: none;
+}
+
+ */
+/* Stats */
+
+/*
+.stats-teams-table {
+    border-radius: var(--global-border-radius) !important;
+}
+.stats-teams-table .vtl-row .col-sm-12 {
+    border-radius: var(--global-border-radius);
+}
+
+.stats-teams-table thead {
+    background-color: var(--widgets-header-bg-color);
+    color: var(--widgets-header-color);
+}
+.stats-teams-table thead th {
+    font-weight: normal;
+    font-size: var(--font-size-2);
+    background-color: var(--widgets-header-bg-color) !important;
+    color: var(--widgets-header-color) !important;
+}
+.stats-teams-table tr {
+    border-bottom: 1px solid #00000020;
+}
+
+.stats-teams-table td {
+    background-color: var(--widgets-leaders-bg-color) !important;
+    color: var(--widgets-leaders-color) !important;
+    font-size: var(--font-size-2) !important;
+}
+.stats-players-table .vtl-row .col-sm-12 {
+    border-radius: var(--global-border-radius);
+}
+.stats-players-table {
+    border-radius: var(--global-border-radius) !important;
+}
+.stats-players-table thead {
+    background-color: var(--widgets-header-bg-color);
+    color: var(--widgets-header-color);
+}
+
+.stats-players-table thead th {
+    font-weight: normal;
+    font-size: var(--font-size-2);
+    background-color: var(--widgets-header-bg-color) !important;
+    color: var(--widgets-header-color) !important;
+}
+
+
+.stats-players-table td {
+    background-color: var(--widgets-leaders-bg-color) !important;
+    color: var(--widgets-leaders-color) !important;
+    font-size: var(--font-size-2) !important;
+}
+*/
+/* Standings */
+/*
+.page-standings standings-table .widget-header {
+    background: none;
+}
+
+
+.page-standings .standings-table thead {
+    color: var(--widgets-header-color);
+    background-color: var(--widgets-header-bg-color);
+}
+.page-standings .standings-table thead th {
+    color: var(--widgets-header-color);
+    opacity: 1;
+}
+*/
+
+/* Match */
+.matchcast-iframe {
+    min-height: 2200px;
+}
+.matchcast-iframe.matchcast-prev {
+    min-height: 800px;
+}
+
+/* Personel */
+.accordion-button, .accordion-button:not(.collapsed), .accordion-button:focus {
+    background-color:  var(--widgets-header-bg-color);
+    color: var(--widgets-header-color);
+    border-color: transparent;
+    box-shadow: none;
+
+}
+/* for arrow on accordion */
+.accordion-button::after {
+    -webkit-filter: grayscale(1) invert(1);
+    filter: grayscale(1) invert(1);
+}
+
+/* Document Page */
+.pdf-container {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+}
+
+iframe.pdf-viewer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Radio */
+.page-media-radio h3 {
+    font-size: var(--font-size-4)
+}
+.page-media-radio audio {
+    width: 100%;
+}
